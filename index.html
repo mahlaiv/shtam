@@ -7,6 +7,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#05070a">
+<script>/* оновлення: гра сама перевіряє нову версію, показує хід завантаження й пропонує перезапуск */
+(()=>{const V='97bd9006',sw=navigator.serviceWorker;window.SHTAM_V=V;if(!sw||!window.caches)return;let el,done=0,busy=0;
+const vis=()=>['title','menu'].some(i=>document.getElementById(i)?.classList.contains('on'));
+const chip=(t,f)=>{if(!el){el=document.createElement('button');el.id='upd';el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 6px);z-index:60;border:0;border-radius:4px;padding:9px 16px;min-height:40px;font:600 14px system-ui,sans-serif;color:#120c04;background:#f0b957;white-space:nowrap';document.body.append(el)}el.textContent=t;el.onclick=f||null;el.style.opacity=f?1:.82};
+setInterval(()=>{if(el)el.style.display=vis()?'':'none'},400);
+async function look(){if(done||busy||!navigator.onLine)return;busy=1;try{const j=await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();if(j.v&&j.v!==V){const r=await fetch('./?up='+j.v,{cache:'no-store'});if(!r.ok)throw 0;const R=r.body.getReader(),P=[];let n=0;for(;;){const{done:d,value:x}=await R.read();if(d)break;P.push(x);n+=x.length;chip('Нова версія: '+Math.min(99,Math.round(n/j.n*100))+' %')}if(n!==j.n)throw 0;const c=await caches.open('shtam-app');await c.put('./',new Response(new Blob(P),{headers:{'content-type':'text/html; charset=utf-8'}}));for(const f of['manifest.webmanifest','icon-180.png'])await c.delete(f);done=1;const go=()=>location.reload();if(document.getElementById('title')?.classList.contains('on'))go();else chip('Нова версія готова. Перезапустити',go)}}catch(e){el?.remove();el=null}busy=0}
+addEventListener('load',()=>{sw.register('sw.js',{updateViaCache:'none'}).catch(()=>{});setTimeout(look,2500);setInterval(look,18e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()})})})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -5289,7 +5296,7 @@ let last=0,fA=16,fN=0;const gv={w:0,q:1,cap:0};/* якщо телефон не �
 function tick(dt,ts){AU.music();if(MGO&&S!=='play'){return}if(S==='play'||S==='dead'||S==='trans'){if(MGO)return;step(dt);if(S==='play'||S==='dead'||S==='trans'){hudT(dt);render(dt)}if(R.mi===1&&!R.deep&&S==='play')tut()}else if(!['pause','win','over','skill','map','opt','inv'].includes(S))renderMenu(ts/1000,dt)}
 let tu=0;function tut(){const s=[4,14,30,48];if(tu<s.length&&R.t>s[tu]&&!SAVE.done){if(RQ.length||rqT>0)return;say([['V',HOW[tu++]]])}}
 document.querySelectorAll('.x').forEach(b=>b.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"><path d="M3 3l14 14M17 3 3 17"/></svg>');
-function boot(){try{initGfx()}catch(e){$('lt').textContent='Не вдалося запустити 3D у цьому переглядачі. Відкрий гру в Safari або Chrome.';console.error(e);return}rs();const w=()=>{$('lb').style.width=round(ldN/ldM*100)+'%';if(ldN<ldM&&performance.now()<w.t+25000){setTimeout(w,60);return}try{for(const n of['e_bar','a_plate','i_f1'])need(n);ren.compile(scene,cam)}catch{}show(SAVE.met||SAVE.done||1?'title':'menu');for(const k of['tlg'])$(k).innerHTML=LOGO.replace(/lgm|lg1/g,m=>m+k);$('load').remove();navigator.serviceWorker?.register('sw.js').catch(()=>{});window.claude?.hot?.snapshot?.(()=>{persist();return{v:1}});requestAnimationFrame(loop)};w.t=performance.now();w()}
+function boot(){try{initGfx()}catch(e){$('lt').textContent='Не вдалося запустити 3D у цьому переглядачі. Відкрий гру в Safari або Chrome.';console.error(e);return}rs();const w=()=>{$('lb').style.width=round(ldN/ldM*100)+'%';if(ldN<ldM&&performance.now()<w.t+25000){setTimeout(w,60);return}try{for(const n of['e_bar','a_plate','i_f1'])need(n);ren.compile(scene,cam)}catch{}show(SAVE.met||SAVE.done||1?'title':'menu');for(const k of['tlg'])$(k).innerHTML=LOGO.replace(/lgm|lg1/g,m=>m+k);$('load').remove();window.claude?.hot?.snapshot?.(()=>{persist();return{v:1}});requestAnimationFrame(loop)};w.t=performance.now();w()}
 (document.fonts?.ready||Promise.resolve()).then(()=>setTimeout(boot,30));
 
 /* ================= МІНІІГРИ: світ стоїть, поки ти працюєш руками ================= */

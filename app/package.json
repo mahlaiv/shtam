@@ -1,0 +1,25 @@
+{
+  "name": "shtam-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Штам: обгортка для App Store, Google Play і комп'ютера",
+  "scripts": {
+    "www": "node build-www.mjs",
+    "android": "npm run www && cap sync android",
+    "ios": "npm run www && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/preferences": "^9.0.3",
+    "@capacitor/splash-screen": "^9.0.3",
+    "@capacitor/status-bar": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "esbuild": "^0.28.2"
+  }
+}

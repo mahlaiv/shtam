@@ -1,0 +1,13 @@
+{
+  "appId": "com.mahlaiv.shtam",
+  "appName": "Штам",
+  "webDir": "www",
+  "backgroundColor": "#07090b",
+  "ios": { "contentInset": "never", "scrollEnabled": false, "allowsLinkPreview": false },
+  "android": { "webContentsDebuggingEnabled": false },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": true, "launchShowDuration": 12000, "backgroundColor": "#07090b", "showSpinner": false },
+    "StatusBar": { "overlaysWebView": true, "style": "DARK" },
+    "SystemBars": { "hidden": true }
+  }
+}

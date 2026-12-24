@@ -1,0 +1,57 @@
+{
+  "name": "shtam-desktop",
+  "productName": "Shtam",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Штам: версія для комп'ютера",
+  "author": "mahlaiv",
+  "main": "main.js",
+  "scripts": {
+    "www": "node build-www.mjs",
+    "start": "npm run www && electron .",
+    "dist": "npm run www && electron-builder --publish never"
+  },
+  "build": {
+    "appId": "com.mahlaiv.shtam",
+    "productName": "Shtam",
+    "files": [
+      "main.js",
+      "preload.js",
+      "www/**"
+    ],
+    "icon": "icon.png",
+    "artifactName": "Shtam-${os}-${arch}.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.action-games",
+      "identity": null
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

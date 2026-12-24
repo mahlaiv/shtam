@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['app/**', '.github/workflows/apps.yml']
+    paths: ['index.html', 'app/**', '.github/workflows/apps.yml']
 permissions:
   contents: read
 concurrency: { group: apps, cancel-in-progress: true }

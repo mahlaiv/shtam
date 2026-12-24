@@ -8,3 +8,7 @@
 На комп'ютері: WASD і миша або геймпад.
 
 `app/` містить проєкти для App Store, Google Play і комп'ютера. Збірки робить вкладка Actions → «Застосунки».
+
+[Приватність](https://mahlaiv.github.io/shtam/privacy.html) · [Підтримка](https://mahlaiv.github.io/shtam/support.html) · [Ліцензії](THIRD-PARTY-NOTICES.md)
+
+Усі права застережено, див. [LICENSE](LICENSE). Гра не пов’язана з виробниками зброї, назви й марки належать їхнім власникам.

@@ -1,4 +1,4 @@
-/* версія d70b3280 */
+/* версія d13eab3f */
 const A='shtam-app';
 const old=async()=>{for(const k of await caches.keys())if(k!==A){const r=await (await caches.open(k)).match('./',{ignoreSearch:true})||await (await caches.open(k)).match('index.html',{ignoreSearch:true});if(r)return r}};
 const clean=async()=>{for(const k of await caches.keys())if(k!==A&&k.startsWith('shtam-'))await caches.delete(k)};

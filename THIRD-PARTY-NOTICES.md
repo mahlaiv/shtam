@@ -24,7 +24,9 @@
 
 Шрифти. Onest, © 2021 The Onest Project Authors; Sofia Sans, © 2019 The Sofia Sans Project Authors. SIL Open Font License 1.1.
 
-Голоси. Синтезовані сервісом ElevenLabs. Музику й звуки зроблено для цієї гри.
+Голоси. Синтезовані сервісом ElevenLabs. Музику зроблено для цієї гри.
+
+Звуки. Постріли й механізми: Free Firearm Sound Library, CC0. Частина природних і предметних звуків: "Oculus Audio Pack 01" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); записи обрізано, змішано й оброблено. Удари, інтерфейс і тло: Kenney та інші автори, CC0.
 
 MIT License
 

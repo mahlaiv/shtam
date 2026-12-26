@@ -43,7 +43,8 @@
         }
       ],
       "category": "public.app-category.action-games",
-      "identity": null
+      "identity": null,
+      "x64ArchFiles": "**/steamworks.js/dist/**"
     },
     "linux": {
       "target": [

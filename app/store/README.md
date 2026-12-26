@@ -32,7 +32,7 @@ Data Not Collected (дані не збираються).
 Власного шифрування немає, у проєкті вже стоїть `ITSAppUsesNonExemptEncryption = NO`.
 
 ## Нотатка для перевірки (App Review)
-> Shtam is a single-player offline game. No account or login is needed and the app makes no network requests. All game content is bundled in the binary. Two links (privacy policy and support) open in the system browser. All weapons, characters and events are fictional. The interface is in Ukrainian. To start: tap the large yellow button on the main screen and follow the tutorial. Voices are synthesized; music, sound effects and 3D art were made for this game. Third-party licences are listed in Settings → About ("Опції" → "Про гру").
+> Shtam is a single-player offline game. No account or login is needed. The app has no server; progress can sync through the player's own iCloud. All game content is bundled in the binary. Two links (privacy policy and support) open in the system browser. All weapons, characters and events are fictional. The interface is in Ukrainian. To start: tap the large yellow button on the main screen and follow the tutorial. Voices are synthesized; music, sound effects and 3D art were made for this game. Third-party licences are listed in Settings → About ("Опції" → "Про гру").
 
 ## Секрети GitHub (вписує лише власник)
 Settings → Secrets and variables → Actions: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `APPLE_TEAM_ID`.

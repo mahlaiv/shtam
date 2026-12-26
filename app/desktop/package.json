@@ -17,6 +17,8 @@
     "files": [
       "main.js",
       "preload.js",
+      "cloud.js",
+      "cloud.json",
       "www/**"
     ],
     "icon": "icon.png",
@@ -48,10 +50,16 @@
         "AppImage"
       ],
       "category": "Game"
-    }
+    },
+    "asarUnpack": [
+      "node_modules/steamworks.js/**"
+    ]
   },
   "devDependencies": {
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "steamworks.js": "^0.4.0"
   }
 }

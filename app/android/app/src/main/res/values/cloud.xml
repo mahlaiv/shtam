@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- заповнює build-www.mjs з app/cloud.json -->
+<resources>
+    <string name="game_services_project_id" translatable="false">0</string>
+    <bool name="google_drive">false</bool>
+</resources>

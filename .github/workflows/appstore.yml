@@ -32,6 +32,12 @@ jobs:
           for k in CFBundleIdentifier CFBundleShortVersionString CFBundleVersion MinimumOSVersion DTSDKName; do echo "$k: $(/usr/libexec/PlistBuddy -c "Print $k" "$APP/Info.plist")"; done
           du -sh "$APP"; test -f "$APP/PrivacyInfo.xcprivacy" && echo 'Маніфест приватності є'
           lipo -archs "$APP/App"
+      - name: Право на iCloud
+        # вмикається змінною репозиторію ICLOUD=1, коли для com.mahlaiv.shtam у розробника Apple ввімкнено iCloud (Key-value storage)
+        if: vars.ICLOUD == '1' && env.TEAM != ''
+        run: |
+          sed "s/TEAM_ID/$TEAM/g" app/ios/App/App/App.entitlements > "$RUNNER_TEMP/ent.plist"
+          codesign --force --sign - --entitlements "$RUNNER_TEMP/ent.plist" "$RUNNER_TEMP/Shtam.xcarchive/Products/Applications/App.app"
       - name: Підпис і надсилання в App Store Connect
         if: env.KEY_ID != '' && env.TEAM != ''
         shell: bash -eo pipefail {0}

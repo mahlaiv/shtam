@@ -1,14 +1,12 @@
-/* версія 68935a73 */
-const A='shtam-app';
-const old=async()=>{for(const k of await caches.keys())if(k!==A){const r=await (await caches.open(k)).match('./',{ignoreSearch:true})||await (await caches.open(k)).match('index.html',{ignoreSearch:true});if(r)return r}};
-const clean=async()=>{for(const k of await caches.keys())if(k!==A&&k.startsWith('shtam-'))await caches.delete(k)};
+/* версія 3ce728db */
+/* гра лежить частинами: сторінка й дані окремо. Старий кеш, де все було одним файлом на 80 МБ, стираємо: на айфоні він валив сторінку */
+const A='shtam-7';
+const lean=async()=>{for(const k of await caches.keys())if(k!==A&&k.startsWith('shtam-'))await caches.delete(k)};
 self.addEventListener('install',()=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();const c=await caches.open(A);
- /* перехід зі старого способу: відкрита стара сторінка сама перезавантажиться в нову */
- if(!await c.match('./'))for(const w of await self.clients.matchAll({type:'window'})){try{w.navigate(w.url).catch(()=>{})}catch(_){}}})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{const was=(await caches.keys()).some(k=>k!==A&&k.startsWith('shtam-'));await lean();await self.clients.claim();
+ if(was)for(const w of await self.clients.matchAll({type:'window'})){try{w.navigate(w.url).catch(()=>{})}catch(_){}}})()));
 async function page(e){const c=await caches.open(A),h=await c.match('./');if(h)return h;
- try{const t=new AbortController(),i=setTimeout(()=>t.abort(),9000),r=await fetch(new Request('./',{cache:'no-store',signal:t.signal}));clearTimeout(i);if(!r.ok)throw 0;const s=r.clone();e.waitUntil(c.put('./',s).then(clean).catch(()=>c.delete('./')));return r}
- catch(_){return await old()||Response.error()}}
+ const r=await fetch(new Request('./',{cache:'no-store'}));if(r.ok)e.waitUntil(c.put('./',r.clone()).catch(()=>c.delete('./')));return r}
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('version.json')||u.searchParams.has('up'))return;
- if(e.request.mode==='navigate')return e.respondWith(page(e));
- e.respondWith((async()=>{const c=await caches.open(A),h=await c.match(e.request,{ignoreSearch:true});if(h)return h;try{const r=await fetch(e.request);if(r.ok)e.waitUntil(c.put(e.request,r.clone()));return r}catch(x){return await caches.match(e.request,{ignoreSearch:true})||Response.error()}})())});
+ if(e.request.mode==='navigate'){const s=new URL(self.registration.scope).pathname;if(u.pathname!==s&&u.pathname!==s+'index.html')return;return e.respondWith(page(e))}
+ e.respondWith((async()=>{const c=await caches.open(A),h=await c.match(e.request,{ignoreSearch:true});if(h)return h;const r=await fetch(e.request);if(r.ok)e.waitUntil(c.put(e.request,r.clone()).catch(()=>{}));return r})())});

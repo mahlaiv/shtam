@@ -12,11 +12,11 @@
 
 ## Чужа праця, за яку ми вдячні
 
-Люди й спорядження. Частини моделей: Microsoft Rocketbox Avatar Library, © 2020 Microsoft, ліцензія MIT.
+Люди й спорядження. Частини моделей: Microsoft Rocketbox Avatar Library, © 2020 Microsoft, ліцензія MIT. Бойовий ніж: Fighting Ka-Bar knifes (https://sketchfab.com/3d-models/b3c3a8c7c28349268f6631567cf01d8a), автор vitvitskyi, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); модель спрощено, написи прибрано. Халат і взуття лікаря: Mhanimations і shedmon, спільнота MakeHuman, CC BY; перероблено.
 
 Тіла й скелети. MakeHuman та Mesh2Motion, CC0.
 
-Рухи. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+Рухи. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Частину рухів заставки створено моделлю NVIDIA Kimodo й дороблено вручну.
 
 Графіка. three.js, © 2010–2024 three.js authors, ліцензія MIT.
 

@@ -1,4 +1,4 @@
-/* версія 111f780c */
+/* версія 08759d27 */
 /* гра лежить частинами: сторінка й дані окремо. Старий кеш, де все було одним файлом на 80 МБ, стираємо: на айфоні він валив сторінку */
 const A='shtam-7';
 const lean=async()=>{for(const k of await caches.keys())if(k!==A&&k.startsWith('shtam-'))await caches.delete(k)};

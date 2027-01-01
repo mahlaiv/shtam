@@ -22,9 +22,11 @@
 
 Тіла й скелети. MakeHuman та Mesh2Motion, CC0.
 
-Рухи. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Частину рухів заставки створено моделлю NVIDIA Kimodo й дороблено вручну.
+Рухи. Motion Data by Bones Studio (https://bones.studio). The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Частину рухів заставки створено моделлю NVIDIA Kimodo й дороблено вручну.
 
-Графіка. three.js, © 2010–2024 three.js authors, ліцензія MIT.
+Графіка. three.js, © 2010–2024 three.js authors, ліцензія MIT. meshoptimizer, © 2016–2026 Arseny Kapoulkine, ліцензія MIT.
+
+Фізика. Box3D, © 2026 Erin Catto, ліцензія MIT; збірка box3d-wasm 0.2.0, © 2026 Luis Montes, ліцензія MIT. Повні тексти: game/v4/mod/06/opt/box3d-LICENSE.box3d.txt і box3d-LICENSE.txt. Завантажується, лише коли ввімкнено.
 
 Застосунок. Capacitor, © Drifty Co., ліцензія MIT.
 
@@ -32,7 +34,7 @@
 
 Голоси. Синтезовані сервісом ElevenLabs. Музику зроблено для цієї гри.
 
-Звуки. Постріли й механізми: Free Firearm Sound Library, CC0. Частина природних і предметних звуків: "Oculus Audio Pack 01" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); записи обрізано, змішано й оброблено. Удари, інтерфейс і тло: Kenney та інші автори, CC0.
+Звуки. Постріли й механізми: Free Firearm Sound Library, CC0. Частина природних і предметних звуків: "Oculus Audio Pack 01" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); записи обрізано, змішано й оброблено. Влучання куль, постріли, двері, проліт куль і несправні лампи: Sound effects: Sonniss.com GDC Game Audio Bundle 2015–2019, https://sonniss.com/gdc-bundle-license/; записи обрізано, змішано й оброблено. Удари, інтерфейс і тло: Kenney та інші автори, CC0.
 
 MIT License
 
@@ -125,3 +127,5 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Моделі персонажів (напрямок 13). Сітка й шкіра: MakeHuman, CC0 1.0. Матеріали Fabric036, Paper005, SurfaceImperfections003: ambientCG, CC0 1.0.

@@ -13,13 +13,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Штам">
 <script>/* оновлення: гра сама перевіряє нову версію, показує хід завантаження й пропонує перезапуск */
-(()=>{const V='5417d6b7',sw=navigator.serviceWorker;window.SHTAM_V=V;if(!sw||!window.caches||window.NAT)return;let el,done=0,busy=0;
+(()=>{const V='1985a238',sw=navigator.serviceWorker;window.SHTAM_V=V;if(!sw||!window.caches||window.NAT)return;let el,done=0,busy=0;
 const vis=()=>['title','menu'].some(i=>document.getElementById(i)?.classList.contains('on'));
 const chip=(t,f)=>{if(!el){el=document.createElement('button');el.id='upd';el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 6px);z-index:60;border:0;border-radius:4px;padding:9px 16px;min-height:40px;font:600 14px system-ui,sans-serif;color:#120c04;background:#f0b957;white-space:nowrap';document.body.append(el)}el.textContent=t;el.onclick=f||null;el.style.opacity=f?1:.82};
 setInterval(()=>{if(el)el.style.display=vis()?'':'none'},400);
 async function look(){if(done||busy||!navigator.onLine)return;busy=1;try{const j=await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();if(j.v&&j.v!==V){const c=await caches.open('shtam-7'),need=[];for(const f of j.f)if(!await c.match(f[0]))need.push(f);const all=j.n+need.reduce((a,f)=>a+f[1],0);let n=0;const get=async(url,key,size)=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw 0;const R=r.body.getReader(),P=[];let m=0;for(;;){const{done:d,value:x}=await R.read();if(d)break;P.push(x);m+=x.length;n+=x.length;chip('Нова версія: '+Math.min(99,Math.round(n/all*100))+' %')}if(m!==size)throw 0;await c.put(key,new Response(new Blob(P),{headers:{'content-type':key==='./'?'text/html; charset=utf-8':'application/octet-stream'}}))};/* докачуємо лише частини, що змінились; сторінку міняємо останньою */for(const f of need)await get(f[0],f[0],f[1]);await get('./?up='+j.v,'./',j.n);for(const f of['manifest.webmanifest','icon-180.png'])await c.delete(f);done=1;const go=()=>window.__re?window.__re():location.reload();if(document.getElementById('title')?.classList.contains('on'))go();else chip('Нова версія готова. Перезапустити',go)}}catch(e){el?.remove();el=null}busy=0}
 addEventListener('load',()=>{sw.register('sw.js',{updateViaCache:'none'}).catch(()=>{});setTimeout(look,9000);const keep=async()=>{if(!window.__full){setTimeout(keep,3000);return}try{const c=await caches.open('shtam-7');/* гра завантажилась повністю: тепер її можна відкривати без мережі */if(!await c.match('./')){const j=await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();if(j.v===V){const r=await fetch('./?up='+V,{cache:'no-store'});if(r.ok){const b=await r.blob();if(b.size===j.n)await c.put('./',new Response(b,{headers:{'content-type':'text/html; charset=utf-8'}}))}}}/* зайві частини старих версій */const k=new Set((window.__pf||[]).map(f=>new URL(f[0],location.href).href));if(k.size&&!done)for(const q of await c.keys())if(/\/d\/[0-9a-f]+\.bin$/.test(q.url)&&!k.has(q.url))await c.delete(q)}catch(e){}if((keep.n=(keep.n||0)+1)<6)setTimeout(keep,9000*keep.n)};setTimeout(keep,4000);setInterval(look,18e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()})})})()</script>
-<script>(()=>{const d=document.createElement('div');d.id='bnum';d.textContent='Збірка 5417d6b7';d.style.cssText='position:fixed;right:6px;top:calc(env(safe-area-inset-top) + 4px);z-index:59;font:11px system-ui,sans-serif;color:#9a9a9a;opacity:.8;pointer-events:none';addEventListener('DOMContentLoaded',()=>{document.body.append(d);setInterval(()=>{d.style.display=['title','menu'].some(i=>document.getElementById(i)?.classList.contains('on'))?'':'none'},400)})})()</script>
+<script>(()=>{const d=document.createElement('div');d.id='bnum';d.textContent='Збірка 1985a238';d.style.cssText='position:fixed;right:6px;top:calc(env(safe-area-inset-top) + 4px);z-index:59;font:11px system-ui,sans-serif;color:#9a9a9a;opacity:.8;pointer-events:none';addEventListener('DOMContentLoaded',()=>{document.body.append(d);setInterval(()=>{d.style.display=['title','menu'].some(i=>document.getElementById(i)?.classList.contains('on'))?'':'none'},400)})})()</script>
 <style>
 /* Unbounded © 2022 The Unbounded Project Authors; Onest © 2021 The Onest Project Authors. SIL Open Font License 1.1, scripts.sil.org/OFL */
 
@@ -4885,6 +4885,7 @@ function makeEnv(ren){const s=new T.Scene();s.background=new T.Color(0x07090d);c
 
 /* ================= ПРЕДМЕТИ ================= */
 /* набої: шкода, пробиття (клас×10), пел — дробин, bl — шанс кровотечі, rec — віддача */
+const POK={f:null,h:null};/* покращення Сови: f підсумок для картечі, h броня під розмір (mod/12/99pokr.js) */
 const AM={
  'pst':{c:'918',n:'9×18 FMJ',dmg:50,pen:12,pr:2,m:'i_p918'},'pbm':{c:'918',n:'9×18 бронебійний',dmg:40,pen:28,pr:6,m:'i_p918'},
  'fmj':{c:'9',n:'9×19 FMJ',dmg:54,pen:20,pr:3,m:'i_p9'},'ap9':{c:'9',n:'9×19 бронебійний',dmg:44,pen:36,pr:9,m:'i_p9',u:4},'hp9':{c:'9',n:'9×19 експансивний',dmg:80,pen:5,pr:4,m:'i_p9',bl:.35},
@@ -5058,7 +5059,7 @@ function wst(i){const g=GU[GK(i)],o={rec:g.rec,er:g.er,ac:g.ac,ns:g.ns,zm:0,la:0
 /* позначити як видане: сама річ, її модулі й усе, що всередині */
 function free(i){if(!i)return i;i.fr=1;for(const s in i.m||{})free(i.m[s]);for(const q of i.g?.it||[])free(q);return i}
 const freeEq=q=>{for(const s of EQS)free(q[s]);for(const g of[q.pk,q.sc])for(const i of g.it)free(i);return q};
-const weight=i=>{const d=DB[i.k];let k=d.t==='am'?d.kg*i.n:d.kg;if(i.tp)k*=1-tpV(i,'er')-tpV(i,'kg');if(i.m)for(const s in i.m)if(i.m[s])k+=weight(i.m[s]);if(i.rd)for(const[a,n]of i.rd)k+=(DB[a]?.kg||.012)*n;if(i.ch)k+=DB[i.ch]?.kg||0;if(i.g)for(const q of i.g.it)k+=weight(q);return k};
+const weight=i=>{const d=DB[i.k];let k=d.t==='am'?d.kg*i.n:d.kg;if(i.k==='a_heavy'&&POK.h?.(i))k*=.8;if(i.tp)k*=1-tpV(i,'er')-tpV(i,'kg');if(i.m)for(const s in i.m)if(i.m[s])k+=weight(i.m[s]);if(i.rd)for(const[a,n]of i.rd)k+=(DB[a]?.kg||.012)*n;if(i.ch)k+=DB[i.ch]?.kg||0;if(i.g)for(const q of i.g.it)k+=weight(q);return k};
 /* ---------- сітка ---------- */
 const sz=i=>{const s=DB[i.k].s;let w=s[0],h=s[1];if(DB[i.k].t==='w'){if(i.m.mz&&MO[i.m.mz.k].nz<.6)w++;if(i.m.mg&&(MG[i.m.mg.k].h||1)>1&&h<2)h=2;if(!i.m.sk&&GU[GK(i)].fam)w=max(2,w-1)}if(i.g&&DB[i.k].t==='g'&&GR[i.k].t==='bp'&&!i.g.it.length){w=max(2,w-1);h=max(2,h-1)}return i.r?[h,w]:[w,h]};
 /* розвантаження тримає магазини, гранати й медицину; кишені лише дрібне; решті потрібен рюкзак */
@@ -5083,7 +5084,7 @@ const allIt=q=>bags(q).flatMap(g=>g.it.map(i=>[g,i]));
 const ldLim=q=>{const a=13+2.2*sk('str')+.12*facL('L')+(q.bp?GR[q.bp.k].ld||4:0)+(q.rg&&GR[q.rg.k].ld||0);return[a,a+9,a+19]},LDN=['Легко','Помірно','Важко','Перевантаження'],LDX=['Нічого не заважає.','Біг швидше виснажує.','Повільніше, гучніше, сили вертаються довго.','Бігти не можна. Викинь або залиш щось.'],ldOf=(q,kg=invKg(q))=>{const L=ldLim(q);return kg<=L[0]?0:kg<=L[1]?1:kg<=L[2]?2:3};
 const invKg=q=>EQS.reduce((a,s)=>a+(q[s]?weight(q[s]):0),0)+[q.pk,q.sc,pch(q)].reduce((a,g)=>a+g.it.reduce((b,i)=>b+weight(i),0),0);
 /* місце під набої: кишені, розвантаження й рюкзак. Великі калібри займають більше */
-const AMV={'918':1,'9':1,'45':1.3,'57':1,'46':1,'357':1.4,'12':3.5,'762':1.7,'556':1.4,'300':1.6,'308':2.3,'68':2.1,'338':4.5,'50':9,'40':16,pg:90,nl:120},amVol=q=>pch(q).it.reduce((a,i)=>a+i.n*(AMV[AM[i.k].c]||1.5),0),amCap=q=>80+(q.rg||q.ar&&GR[q.ar.k].rig?200:0)+(q.rg&&GR[q.rg.k].am||0)+(q.bp?GR[q.bp.k].am||320:0),amFree=(q,k)=>max(0,floor((amCap(q)-amVol(q))/(AMV[AM[k].c]||1.5)));
+const AMV={'918':1,'9':1,'45':1.3,'57':1,'46':1,'357':1.4,'12':3.5,'762':1.7,'556':1.4,'300':1.6,'308':2.3,'68':2.1,'338':4.5,'50':9,'40':16,pg:90,nl:120},amVol=q=>max(0,pch(q).it.reduce((a,i)=>a+i.n*(AMV[AM[i.k].c]||1.5),0)-(POK.f?.(q)||0)),amCap=q=>80+(q.rg||q.ar&&GR[q.ar.k].rig?200:0)+(q.rg&&GR[q.rg.k].am||0)+(q.bp?GR[q.bp.k].am||320:0),amFree=(q,k)=>max(0,floor((amCap(q)-amVol(q))/(AMV[AM[k].c]||1.5)));
 /* старі збереження: сумки дізнаються, хто вони */const kdTag=q=>{if(q.pk)q.pk.kd='pk';for(const s of['rg','ar','bp'])if(q[s]?.g)q[s].g.kd=s==='bp'?'bp':'rg'};
 function give(q,i,qk){kdTag(q);if(DB[i.k].t==='am'){if(i.n>amFree(q,i.k))return false;return addAm(pch(q),i)}for(const g of(qk?quick(q):[q.bp?.g,q.rg?.g,q.ar?.g,q.pk].filter(Boolean)))if(put(g,i))return true;return false}
 /* модуль стає на зброю? */
@@ -5879,7 +5880,7 @@ function bestMag(w){let b=null,n=0;for(const g of quick(P.q))for(const i of g.it
 /* споряджений магазин у рюкзаку: дістати довше, але можна */const bagMag=w=>{let b=null,n=0;for(const[g,i]of allIt(P.q))if(DB[i.k].t==='mg'&&MG[i.k].f===GU[GK(w)].mf&&cnt(i.rd)>n){n=cnt(i.rd);b=[g,i]}return b};
 const findAm=(c,pref)=>{let b=null;for(const g of[pch(P.q)])for(const i of g.it)if(DB[i.k].t==='am'&&AM[i.k].c===c&&(!b||i.k===pref&&b[1].k!==pref))b=[g,i];return b};
 const cntAm=c=>allIt(P.q).reduce((a,[,i])=>a+(DB[i.k].t==='am'&&AM[i.k].c===c?i.n:0),0);const useAm=(g,i)=>{if(--i.n<=0)take(g,i)};
-function reload(fast,fc){const w=cw();if(!w||S!=='play')return;if(CBT.on&&cbCmd('reload',()=>reload(fast,fc)))return;if(P.do){if(P.do.mq)CBT.mg.stop();else if(RLD&&P.do===RLD.d)rlTap();else if(P.do.k==='shell')P.do.stop=1;return}const g=GU[GK(w)],q=wst(w),sp=(1-.10*sk('rel'))*(1-.015*wmL(GK(w)))*(sk('mom')&&P.momT>0?.5:1)*(1.28-q.er*.0045)*(P.b.la.h<=0||P.fr.la?1.5:1)*(rlBon('o')?.92:1)*gq('rl')*(g.cls==='Дробовик'?gq('shl'):1);
+function reload(fast,fc){const w=cw();if(!w||S!=='play')return;if(CBT.on&&cbCmd('reload',()=>reload(fast,fc)))return;if(P.do){if(P.do.mq)CBT.mg.stop();else if(RLD&&P.do===RLD.d)rlTap();else if(P.do.k==='shell')P.do.stop=1;return}const g=GU[GK(w)],q=wst(w),sp=(1-.10*sk('rel'))*(typeof SCN!=='undefined'&&SCN.pRel?SCN.pRel():1)*(1-.015*wmL(GK(w)))*(sk('mom')&&P.momT>0?.5:1)*(1.28-q.er*.0045)*(P.b.la.h<=0||P.fr.la?1.5:1)*(rlBon('o')?.92:1)*gq('rl')*(g.cls==='Дробовик'?gq('shl'):1);
  if(w.j){doIt('jam',1.3*sp,'Усуваю затримку',()=>{w.j=0;w.ch=w.m.mg?popRd(w.m.mg.rd):w.ch},{w:1});return}
  if(!fc&&g.mf&&!w.ch&&cnt(w.m.mg?.rd||[])){/* магазин повний, а в патроннику порожньо */doIt('rel',.7*sp,'Досилаю набій',()=>{if(!w.ch&&w.m.mg)w.ch=popRd(w.m.mg.rd);hudW()},{w:1});return}
  if(g.mf){let b=fc||bestMag(w),far=fc&&fc[0]===P.q.bp?.g?1.2:0;if(!b){const q=bagMag(w);if(q&&cnt(q[1].rd)>cnt(w.m.mg?.rd||[])&&(cnt(q[1].rd)>=min(10,MG[q[1].k].cap*.6)||!cntAm(g.c))){b=q;far=1.5}}if(!b){/* магазини порожні, але є розсип: набити похапцем просто зараз */const em=[...(w.m.mg?[[null,w.m.mg]]:[]),...allIt(P.q).filter(([,i])=>DB[i.k].t==='mg'&&MG[i.k].f===g.mf)].filter(a=>magSpace(a[1])>0).sort((a,b)=>cnt(b[1].rd)-cnt(a[1].rd))[0],f0=findAm(g.c);if(em&&f0){const m=em[1],n=min(12,magSpace(m),cntAm(g.c));if(n>0){if(PLP.on&&CBT.mg&&!R.tr){CBT.mg.hand(w,em,n);return}doIt('load',(1.1+n*.17)*sp,'Набиваю на ходу',()=>{for(let i=0;i<n;i++){const f=findAm(g.c);if(!f)break;pushRd(m.rd,f[1].k);useAm(...f)}if(em[0]){take(...em);const old=w.m.mg;w.m.mg=m;if(old)give(P.q,old)}if(!w.ch)w.ch=popRd(m.rd);AU.play('reload');hudW()},{w:1});return}}const any=allIt(P.q).some(([,i])=>DB[i.k].t==='mg'&&MG[i.k].f===g.mf);toast(any?'Набоїв до магазинів немає. Шукай у ящиках':'Немає магазинів до цієї зброї');AU.play('no');return}const[bg,m]=b,old=w.m.mg,rack=!w.ch;doIt('rel',(fast?1.5:2.15)*sp+far+(rack?.5:0),far?'Дістаю магазин із рюкзака':'Перезаряджаю',()=>{if(CBT.on&&CBT.rel){cbRelEnd(w);return}take(bg,m);if(old){if(fast||!put(bg,old)&&!give(P.q,old))R.gl.push({x:P.x+rnd(-.3,.3),z:P.z+rnd(-.3,.3),a:rnd(TAU),i:old})}w.m.mg=m;if(!w.ch)w.ch=popRd(m.rd);hudW()},{w:1,nm:m.k,old:old?.k});if(CBT.on)cbRelStart(w,bg,m,old,fast);hudW();return}
@@ -5945,7 +5946,7 @@ function player(dt){if(CBT.on)cbPl(dt);let[mx,mz]=mvI();const w=cw(),q=w?wst(w):
   if(w.j){if(INP.edge)AU.play('no');if(!P.do)reload()}
   else{if(!w.ch&&g.in)w.ch=popRd(w.rd);
    if(!w.ch){if(INP.edge||!P.dryT){AU.play('dry');P.dryT=P.dryT>0?P.dryT:.22}if(!P.do&&(P.dryT-=dt)<=.02){P.dryT=0;const ok=g.mf?!w.ch&&cnt(w.m.mg?.rd||[])||bagMag(w)||cntAm(g.c)>0:findAm(g.c);if(ok&&SAVE.opt.arl)reload();else if(!ok&&INP.edge)toast(g.mf?'Немає повних магазинів: набий у рюкзаку':'Немає набоїв: '+CAL[g.c])}}
-   else if(rdy){if(P.do?.k==='shell')P.do=null;const am=w.ch,md=g.md[w.f],oa=P.a,fs=min(1,.3+P.rcl*.22);P.a=CBT.on?cbBar(ta)+P.kx+cbYaw():ta+P.kx*fs;const dK=shotK(w);P.brN=INP.edge?1:(P.brN||0)+1;shoot(P,w,am,(CBT.on?cbSpr(w,q):spreadNow(w,q)*fs)*(P.fsN?.12:1)*(P.foc>0?.5:1),{pl:1,cz:P.cbZ,cn:floor(P.cbN||0),k:dK,ads:P.ads,D:kerPure()?kerCD():P.tg?hypot(P.tg.x-P.x,P.tg.z-P.z):9});P.a=oa;R.shots++;R.sh1=1;noise(P.x,P.z,q.ns*(mu('surge')?1.35:1));cntHear(P.x,P.z,q.ns);const A=AM[am],rc=q.rec*(1-.08*sk('rec'))*(1-.01*prL('g'))*(sk('swp')&&P.brN>8?.5:1)*(P.stdy>0||P.foc>0?.5:1)*(P.grp>0?.6:1)*(1+.0012*(w.dt||0))*(1-.05*bs('wb'))*(mu('cold')?.67:1)*(P.crouch?(q.bi?.5:.75):1)*(P.b.ra.h<=0?1.4:1);P.rcl=min(6,P.rcl+rc*.8);if(CBT.on)cbRec(w,g,rc);else P.kx=clamp(P.kx+(rnd(-1,1)*.8+.2)*rc*.012,-.05,.05);P.rec=min(1.6,P.rec+.35+rc*.5);shk=max(shk,min(.20,rc*.06));w.ch=g.mf?popRd(w.m.mg?.rd||[]):popRd(w.rd);const ml=(1-.18*sk('mal'))*(1-tpV(w,'wr'));w.d=max(1,w.d-(.016+A.pen*.0005)*ml);w.dt=min(100,(w.dt||0)+(q.sup?.34:.20)*ml*(A.pel?2.2:1));if(!(w.m.mg&&w.m.mg.q)&&!w.sm&&Math.random()<(max(0,62-w.d)*.00045+max(0,w.dt-50)*.00010)*ml)w.j=1;
+   else if(rdy){if(P.do?.k==='shell')P.do=null;const am=w.ch,md=g.md[w.f],oa=P.a,fs=min(1,.3+P.rcl*.22);P.a=CBT.on?cbBar(ta)+P.kx+cbYaw():ta+P.kx*fs;const dK=shotK(w);P.brN=INP.edge?1:(P.brN||0)+1;shoot(P,w,am,(CBT.on?cbSpr(w,q):spreadNow(w,q)*fs)*(P.fsN?.12:1)*(P.foc>0?.5:1),{pl:1,cz:P.cbZ,cn:floor(P.cbN||0),k:dK,ads:P.ads,D:kerPure()?kerCD():P.tg?hypot(P.tg.x-P.x,P.tg.z-P.z):9});P.a=oa;R.shots++;R.sh1=1;noise(P.x,P.z,q.ns*(mu('surge')?1.35:1));cntHear(P.x,P.z,q.ns);const A=AM[am],rc=q.rec*(1-.08*sk('rec'))*(1-.01*prL('g'))*(sk('swp')&&P.brN>8?.5:1)*(P.stdy>0||P.foc>0?.5:1)*(P.grp>0?.6:1)*(1+.0012*(w.dt||0))*(1-.05*bs('wb'))*(mu('cold')?.67:1)*(P.crouch?(q.bi?.5:.75):1)*(P.b.ra.h<=0?1.4:1);P.rcl=min(6,P.rcl+rc*.8);if(CBT.on)cbRec(w,g,rc);else P.kx=clamp(P.kx+(rnd(-1,1)*.8+.2)*rc*.012,-.05,.05);P.rec=min(1.6,P.rec+.35+rc*.5);shk=max(shk,min(.20,rc*.06));w.ch=g.mf?popRd(w.m.mg?.rd||[]):popRd(w.rd);const ml=(1-.18*sk('mal'))*(1-tpV(w,'wr'))*(w.vt?.75:1)/* точний верстак: mod/12/99pokr.js */;w.d=max(1,w.d-(.016+A.pen*.0005)*ml);w.dt=min(100,(w.dt||0)+(q.sup?.34:.20)*ml*(A.pel?2.2:1));if(!(w.m.mg&&w.m.mg.q)&&!w.sm&&Math.random()<(max(0,62-w.d)*.00045+max(0,w.dt-50)*.00010)*ml)w.j=1;
     if(CBT.on)cbCd(g,md,dt);else P.cd=60/g.rpm;if(!CBT.on&&md==='s')P.cd=max(P.cd,.17);if(!CBT.on&&md==='b'){P.brst=(P.brst||0)+1;if(P.brst>=3){P.brst=0;P.cd=.26}}if(md==='p'&&g.c==='12')later(.22,()=>AU.mech('pump'));SAVE.st.sh=(SAVE.st.sh||0)+1}}INP.edge=0}
  if(!INP.fire)P.brst=0;if(w&&SAVE.opt.arl&&!w.ch&&!w.j&&!P.do&&!P.act&&P.roll<=0&&!bot.on&&(g.mf?!w.ch&&cnt(w.m.mg?.rd||[])||bagMag(w)||cntAm(g.c)>0:!cnt(w.rd)&&findAm(g.c))){if((P.arT=(P.arT||0)+dt)>.4){P.arT=0;reload()}}else P.arT=0;
  for(const a of AC){a.t-=dt;if(a.t<0)a.dead=1;else if(hypot(P.x-a.x,P.z-a.z)<a.r*.85&&P.roll<=0){a.k=(a.k||0)-dt;if(a.k<0){a.k=.6;hitP(gasOn()?2.5:5,null,undefined,0,{ac:1,z:Math.random()<.5?'ll':'rl'})}}}
@@ -7959,7 +7960,7 @@ function bOut(){const q=BN.parts[BN.step];if(!q)return;BN.scr=0;q.out=1;q.ln=0;q
 function bAsm(){BN.asm=1;BN.fullA=BN.step===BN.parts.length;BN.tm=0;BN.nA=BN.step;gunUI()}
 function bBack(q){const o=BN.parts[BN.step-1];if(!o)return;o.out=0;o.pull=0;o.tr=0;o.ln=0;BN.inf=null;if(q)o.q=0;BN.step--;if(!q){AU.play('click2');mgBuzz()}if(BN.step===0&&BN.asm){BN.asm=0;if(!q&&BN.fullA){const w=BN.w,k=GK(w);SAVE.kn=SAVE.kn||{};if(!SAVE.kn[k]){SAVE.kn[k]=1;prX('e',12);const n=Object.keys(SAVE.kn).length;toast(`${GU[k].n}: вивчено. В енциклопедії ${n} з ${Object.keys(GU).length}`,1)}const t=BN.tm,par=BN.nA*1.7+1.5,b=SAVE.wr=SAVE.wr||{};const rec=!b[k]||t<b[k];if(rec)b[k]=+t.toFixed(1);if(t<par){w.sm=1;SAVE.tr.e=1}AU.play('lvl');toast(`${t.toFixed(1)} с${rec?', новий рекорд':''}${t<par?'. Механізм працює як годинник':''}`,1);prX('e',4+(rec?4:0));persist()}}if(!q)gunUI()}
 function bBrush(d,x,y){const w=BN.w;if(!(w.dt>0))return;w.dt=max(0,w.dt-d*.035*(1+.25*sk('mal')));if(Math.random()<.5)BN.sp.push({x:x+rnd(-12,12),y:y+rnd(-12,12),vx:rnd(-90,90),vy:rnd(-120,30),t:rnd(.2,.45),c:'#6b5a45'});if((BN.bt=(BN.bt||0)-d)<0){BN.bt=60;AU.play('step')}if(w.dt<=0){w.dt=0;w.d=min(100,w.d+2);AU.play('grant');toast('Вичищено: затримок майже не буде',1);prX('e',5);persist();gunUI()}else if((BN.ut=(BN.ut||0)-1)<0){BN.ut=12;$('gd').textContent=$('gd').textContent.replace(/бруд \d+%/,`бруд ${round(w.dt)}%`)}}
-function bRep(){const w=BN.w,c=repC(w);if(SAVE.cr<c)return toast('Не вистачає грошей');SAVE.cr-=c;w.d=100;AU.play('coin');persist();gunUI()}
+function bRep(){const w=BN.w,c=repC(w);if(SAVE.cr<c)return toast('Не вистачає грошей');SAVE.cr-=c;w.d=100;if(typeof SCN!=='undefined'&&SCN.up?.('vst'))w.vt=1;AU.play('coin');persist();gunUI()}
 
 /* ширина сцени: у горизонтальному екрані панель стоїть праворуч */const bLs=()=>W>H&&W>=640,bSw=()=>bLs()?$('bnp').offsetLeft:W,bBot=()=>bLs()?H-4:$('bnp').offsetTop,bTop=()=>sT+(bLs()&&H<520?52:104);
 const AMX={bk:'Впритул валить будь-кого, далі десяти метрів слабшає',sl:'Одна важка куля: далеко й дуже боляче',fl:'Сніп сталевих стрілок прошиває броню',bo1:'Летить тихо. З глушником майже не чути',g40:'Навісом за укриття. Не ближче п’яти метрів',pg7:'Одна на все скупчення. Позаду нікого',nlr:'Б’є зверху. Навіть найбільшого'};
@@ -16105,6 +16106,22 @@ let M5=null;function look5(){const s=R.s12;if(!s)return;if(!M5){const St=[.25,.2
 for(const n of[4,5])SCN.use(n);
 }
 
+/* mod/12/1plany.js */
+/* ================= 12 · СТАЛІ ПЛАНИ МІСІЙ 2 І 3 (сценарій 4.2.2, частина 5) =================
+   До 01.01.2027 ці дві карти щоразу складалися навмання. Тепер кімнати стоять на місці, а меблі й скрині й далі трохи інші щоразу.
+   2: A ліфт (вхід і вихід) · C коридор · B, W комори · D, E, F дизелі · T тунель. У третій дизельній F двоє дверей: із коридору й із тунелю
+   3: A вхід · B перша зала · K комора аварійної бригади (її двері тримає мале гніздо) · C, N, D гнізда · E обхід · X ліфт */
+{
+PL[2]={r:{A:[18,38,11,7,'guard'],C:[5,28,37,5,'hall'],B:[3,37,11,8,'store'],W:[33,37,11,8,'store'],D:[3,14,12,10,'pump'],E:[19,13,11,11,'pump'],F:[34,12,11,12,'pump'],T:[7,3,32,6,'pipe']},
+ l:'A-C:w C-B:d C-W:d D-C:w E-C:w F-C:d D-T E-T:d F-T:d',st:'A',ex:'A',sp:'DEF'};
+PL[3]={r:{A:[3,37,10,8,'guard'],B:[3,21,12,11,'store'],K:[4,5,8,8,'store'],C:[19,25,10,12,'pump'],N:[17,5,13,12,'lab'],E:[34,7,11,12,'lab'],D:[33,24,12,11,'pump'],X:[34,39,10,6,'guard']},
+ l:'K-B:d A-B:w B-C:w C-N:w N-E:w E-D:w C-D:w D-X:w',st:'A',ex:'X',ns:'CND'};
+Object.assign(SCN.M[2].mis,{pl:1,sol:0,ally:0});Object.assign(SCN.M[3].mis,{pl:1,sol:0,ally:0});
+/* газовий балон третьої дизельної: стоїть там, повз що біжить хвиля з тунелю */
+SCN.M[2].plan=()=>{const[x,z]=rmP('F',.5,.16);SCN.free(x,z,.9,0);G.bar=G.bar.filter(o=>hypot(o.x-x,o.z-z)>1);G.bar.push({x,z,hp:20})};
+for(const n of[2,3])SCN.use(n);
+}
+
 /* mod/12/2pochute.js */
 /* ================= 12 · «ПОЧУТЕ» =================
    Вкладка в рюкзаку й на складі: усі розмови за місіями, пропущені позначено. Не працює в бою */
@@ -16790,7 +16807,7 @@ SCN.M[18]={seal(){const s=R.s12;return s.gs?s.f.gg?[]:[[G.d18,'Замкнено 
  xa(){const s=R.s12,L=[];if(R.step===0)L.push(xa(s.hx,s.hz+.7,2.1,'Вимкнути щит',()=>doIt('srch',1,'Щит',()=>{s.off=1;s.tOff=R.t+16;for(const q of G.sl)q.off=1;R.alr=0;AU.play('zap');drk(16);toast('Шістнадцять секунд темряви');nextStep()})));
   if(R.step===3)L.push(xa(s.sx,s.sz+.6,2.1,'Перевести стрілку',()=>doIt('srch',3,'Важіль',()=>{SCN.once('st',()=>{AU.play('door');shk=.2});if(SCN.lv18)SCN.lv18.rotation.z=.7;nextStep()})));
   if(!s.f.mg&&R.step>=1)L.push(xa(s.bx,s.bz+1.3,2.2,'Зняти кулемет із будки',()=>doIt('srch',2,'Кулемет',()=>SCN.once('mg',()=>{const w=kit('m240','m_240','m80');if(w.m.mg)while(cnt(w.m.mg.rd)>100)popRd(w.m.mg.rd);if(SCN.mg18)SCN.mg18.visible=false;const k=['w1','w2'].find(q=>!P.q[q]);if(k)P.q[k]=w;else R.gl.push({x:P.x,z:P.z+.5,a:0,i:w});s.mgk=1;hudW();toast('Стрічка, сто набоїв. Важить дуже багато')}))));
-  if(!s.f.ar)L.push(xa(s.ax,s.az+.7,2.2,'Зброярня поста',()=>doIt('srch',1.8,'Ящики',()=>SCN.once('ar',()=>{am('fmj',60);am('m80',40);am('buck',12);gv('i_f1',2);AU.play('gem');toast('Найбільший ящик набоїв за всю дорогу');SCN.note('nakaz18')}))));
+  if(!s.f.ar)L.push(xa(s.ax,s.az+.7,2.2,'Зброярня поста',()=>doIt('srch',1.8,'Ящики',()=>SCN.once('ar',()=>{am('fmj',60);am('m80',40);am('bk',12);gv('i_f1',2);AU.play('gem');toast('Найбільший ящик набоїв за всю дорогу');SCN.note('nakaz18')}))));
   if(R.step>=1&&!s.f.gr)L.push(xa(s.bx-1.4,s.bz+.6,1.8,'Папери в будці чергового',()=>SCN.once('gr',()=>{scnS().f.grafik='k';gv('i_tush');SCN.note('graf18',()=>SCN.note('cherg18'))})));
   if(s.oz>R.t)L.push(xa(P.x,P.z,1,'Озватися',()=>{s.oz=0;s.oy=(s.oy||0)+1;SCN.drop('m18r');SCN.drop('m18w');SCN.say('m18o');SCN.in(1.2,'rys')}));if(R.step>=3&&!s.f.ma)L.push(xa(s.px,s.pz+.8,1.7,'Магнітофон гучномовця',()=>SCN.once('ma',()=>SCN.note('mag18'))));return L},
  /* Рись із пагорба знімає того, хто вийшов праворуч */
@@ -17133,7 +17150,7 @@ SCN.M[24]={cap:11,inn:'R',mis:{n:'Старий борг',p:'Дорогу до а
  pts(){const s=R.s12,q=near_(e=>e.k==='sol'&&!e.ally&&!e.c12&&!e.sur&&(R.step!==0||e.g24))[0],b=near_(e=>e.k==='bru')[0],h=this.hu();return R.step===0?(q?[[q.x,q.z]]:[]):R.step===1?[]:R.step===2?[q?[q.x,q.z]:rmP('R',.5,.7)]:R.step===3?(b?[[b.x,b.z]]:[]):R.step===4&&h&&!s.f.gd?[[h.x,h.z]]:R.step===4&&s.f.gd?[rmP('X',.5,.3)]:[]},bt(){const s=R.s12;return R.step===1?[rmP('M',.4,.35)]:this.pts()},get bs(){return R.step===4?1.5:7},
  hu(){return E.find(e=>e.id===R.s12.hu)},
  xa(){const s=R.s12,L=[],h=this.hu();if(R.step<3&&!s.f.au)L.push(xa(s.bx+1.4,s.bz+1.2,2.6,'Сигналізація автобуса',()=>doIt('srch',.8,'Дроти',()=>SCN.once('au',()=>{s.auT=R.t+16;AU.play('warn');toast('Натовп іде через площу')}))));
-  if(R.step<4&&!s.f.kz)L.push(xa(s.kx,s.kz+.9,1.9,'Казна загону',()=>doIt('srch',2.2,'Заводські пачки',()=>SCN.once('kz',()=>{const k=SF('shchohla')?1:1;am('m855',60);am('m80',40);am('fmj',50);am('buck',12);AU.play('gem');toast('Набої в заводських пачках')}))));
+  if(R.step<4&&!s.f.kz)L.push(xa(s.kx,s.kz+.9,1.9,'Казна загону',()=>doIt('srch',2.2,'Заводські пачки',()=>SCN.once('kz',()=>{const k=SF('shchohla')?1:1;am('m855',60);am('m80',40);am('fmj',50);am('bk',12);AU.play('gem');toast('Набої в заводських пачках')}))));
   if(!s.f.ko)L.push(xa(s.dx,s.dz+.8,1.9,'Речі Сашка, Тараса і Юрка',()=>SCN.once('ko',()=>{if(SCN.hot)scnS().h.m24p=0;SCN.cine('m24p',()=>{F_().termos='k';toast('Термос тепер у Рися')})})));if(!s.f.ds)L.push(xa(...rmP('R',.5,.1),1.8,'Дошка загону',()=>SCN.once('ds',()=>SCN.note('doshka24'))));if(s.nz_&&!s.f.ns)L.push(xa(s.nx,s.nz_,1.8,'Нашивка',()=>SCN.once('ns',()=>SCN.note('nashyvka'))));
   if(R.step===4&&h&&s.f.gt&&!s.f.gd)L.push(xa(h.x,h.z,2.2,'Зв’язати ременем',()=>doIt('srch',1.4,'Ремінь',()=>this.dolia('zviazav'))));return L},
  /* доля Гусєва: кнопок із моральними назвами немає */dolia(k){SCN.once('gd',()=>{const s=R.s12,h=this.hu();F_().husiev=k;if(k==='zviazav'||k==='rys'){if(h){h.sur=1;h.hold=1}toast(k==='rys'?'Рись сам зв’язав його':'Гусєв зв’язаний')}if(k==='ubyv'&&h){h.c12=0;h.civ=0;h.sur=0;h.hp=1;hurt(h,9999,'',{foe:1,mob:1})}if(R.step===4)nextStep()})},
@@ -17501,7 +17518,7 @@ SCN.M[29]={inn:'H',get cap(){return eco()?12:16},
  job(k,p,l){const s=R.s12;return xa(p[0],p[1]+(k==='bs'?1.9:.5),2.2,l,()=>doIt('srch',bot.on?2:14,l,()=>{if(R.step)return;s.J[k]=1;AU.play('gem');this.wst();const[x,z]=p;if(k==='bg')for(let i=0;i<4;i++)G.prop.push({k:'_',x,z:z-1.6+i*1.05,r:.5,a:0,pl:2});if(k==='bs')for(let i=0;i<5;i++)G.prop.push({k:'_',x:x-3+i*1.5,z,r:1.05,a:0,pl:2});if(k==='lm')s.lp=[-4,0,4].map(a=>{lampOn(x+a,z,[1,.90,.70],1.6,11);return G.lamps.length-1});if(k==='rz')s.rz=[-3,-1,1,3].map(a=>[x,z+a,0]);if(Object.keys(s.J).length>=3)toast('Більше не встигнеш. Готові?')}))},
  xa(){const s=R.s12,L=[],br=R.step>=1&&R.step<=3&&s.pz>R.t;
   if(R.step===0){const n=Object.keys(s.J).length;if(n<3)for(const[k,l]of JB)if(!s.J[k])L.push(this.job(k,k==='bg'?s.bx:k==='bs'?s.bsP:k==='lm'?s.lmP:s.rzP,l));L.push(xa(s.sx+1.2,s.sz+1.3,1.9,'Готові. Відступити звідси не вийде',()=>nextStep()))}
-  if(!SF('yashchyk29'))L.push(xa(s.sx-3.2,s.sz+1.2,1.7,'Ящик Сови на всіх',()=>{F_().yashchyk29='k';persist();const w=P.q[P.cur]||P.q.w1,c=w&&GU[GK(w)]?.c,k=Object.keys(AM).find(k=>AM[k].c===c&&DB[k]);am(k||'fmj',45);am('buck',12);AU.play('gem');toast('Сорок п’ять набоїв і дванадцять картечі. Більше тут немає')}));
+  if(!SF('yashchyk29'))L.push(xa(s.sx-3.2,s.sz+1.2,1.7,'Ящик Сови на всіх',()=>{F_().yashchyk29='k';persist();const w=P.q[P.cur]||P.q.w1,c=w&&GU[GK(w)]?.c,k=Object.keys(AM).find(k=>AM[k].c===c&&DB[k]);am(k||'fmj',45);am('bk',12);AU.play('gem');toast('Сорок п’ять набоїв і дванадцять картечі. Більше тут немає')}));
   if(R.step===0||br)L.push(xa(s.sx-.4,s.sz+1.3,1.5,'Своя схованка: забрати набої',()=>this.skh()),xa(s.sx+3,s.sz+1.2,1.6,'Докупити набоїв у Сови',()=>this.kup()));
   if(R.step>=2&&R.step<=4&&!s.f.kl&&R.step!==3)L.push(xa(s.tk[1][0]+1.9,s.tk[1][1]+1.6,2,'Натиснути клаксон',()=>SCN.once('kl',()=>{s.klT=R.t+25;AU.s('warn',{at:P,R:60,r:.42,v:1.2})})));
   if(R.step===4&&!s.f.rk)L.push(xa(s.sx+1,s.sz+1.3,1.7,'Маяк: освітлювальна ракета',()=>SCN.once('rk',()=>{SCN.say('m29g');s.rkT=R.t+20})));
@@ -18076,7 +18093,7 @@ SCN.M[37]={get cap(){return R?.s12?.aw?14:6},seal(){const s=R.s12;return[!s.pc?.
   for(const[i,k]of G.z37){const d=G.doors[i];if(d&&d.w&&!s.bo[i]&&!inRm(k,P.x,P.z,.2)&&!(s.pc[0]===0&&i===G.d37[0]))L.push(xa(d.x,d.z,2.1,'Засув',()=>doIt('srch',2,'Засув',()=>{s.bo[i]=R.t;A4.open(i,0);AU.play('latch')})));else if(s.bo[i])L.push(xa(d.x,d.z,2.1,'Відсунути засув',()=>doIt('srch',1.2,'Засув',()=>{delete s.bo[i];A4.open(i)})))}
   const g=(k,r,u,v,l,f,n)=>{if(!s.f[k])L.push(xa(...rmP(r,u,v),1.8,l,()=>SCN.once(k,()=>{if(n)this.hear(...rmP(r,u,v),n,1);f()})))};
   g('kr','T',.85,.2,'Відкрутити кран',()=>{s.kr=1;AU.play('water');cry(...rmP('T',.85,.12),'Капає дужче','#9fc4cc',2)});g('sp','O',.5,.52,'Список',()=>SCN.note('spys37',()=>{F_().spysok37='k';persist()}));g('ly','O',.85,.15,'Папка з листами',()=>SCN.note('lysty37'));g('ve','B',.5,.06,'Порожня тумбочка',()=>SCN.note('vert37'),3);
-  [['t1','A',.5,.08,30],['t2','B',.9,.5,40],['t3','C',.5,.06,50]].forEach(([k,r,u,v,n])=>g(k,r,u,v,'Тумбочка',()=>{am('m855',n);if(k==='t2')am('buck',8);AU.play('gem')},5));
+  [['t1','A',.5,.08,30],['t2','B',.9,.5,40],['t3','C',.5,.06,50]].forEach(([k,r,u,v,n])=>g(k,r,u,v,'Тумбочка',()=>{am('m855',n);if(k==='t2')am('bk',8);AU.play('gem')},5));
   const b=s.em>=0&&G.b37[s.em];if(b&&!s.f.em)L.push(xa(b[0],b[1],1.9,'Порожні ноші',()=>SCN.once('em',()=>{SCN.card('<p>Нош сорок вісім, сплячих сорок сім.</p><p>'+(SF('tiulen')?'Крес дивиться на бирку, хмикає й кладе її в кишеню. Цього Тюленєв устиг винести.':'Крес довго стоїть над порожніми ношами. Потім поправляє ковдру, якої ніхто не м’яв.')+'</p>')})));return L},
  fin(){const s=R.s12;SCN.mute=0;const Q=[...SCNT.m37z];if(!['vypustyv'].includes(SF('domin')))Q.splice(7,2,['mk','Чув. Знайдемо. Прізвище я записав.']);SCNT.m37c=Q;SCN.in(.6,'bat')},bat(){scnS().h.m37c=0;SCN.cine('m37c',()=>{if(R.step===0)nextStep()})},
  step(n){if(n===1){const s=R.s12;toast(s.aw?'Ті, хто лишився на ногах, підуть за тобою':'Ніхто не прокинувся',1)}},
@@ -18142,7 +18159,7 @@ SCN.M[38]={get cap(){return SAVE.opt.eco||W<700&&!bot.on?12:18},seal(){return[R.
   if(!s.ns.K[2]&&!s.f.ve)g('ve','K',.9,.3,'Вентиль: пустити пару',()=>{s.st=R.t+15;AU.play('water');toast('П’ятнадцять секунд лівий прохід закрито парою')});
   if(!s.ns.G[2]&&!s.f.ro)g('ro','G',.12,.3,'Опустити ролетні ворота',()=>{A4.open(G.d38.G);s.rol=1;AU.s('gate',{at:P,v:1});toast('З правого боку більше не заходять');s.nq.G=[]});
   if(!s.ns.I[2]&&!s.f.dz)g('dz','I',.78,.2,'Шнур дзвоника',()=>{s.din=R.t+15;AU.play('coin');AU.s('glass',{at:P,v:.3});SCN.say('m38i')});
-  for(const[k,r,l]of[['lb','B','Шафа в казармі'],['lg','G','Верстак у гаражі'],['lk','K','Ящик кочегара'],['li','I','Комора їдальні']])g(k,r,r==='B'||r==='K'?.15:.85,.85,l,()=>{am('m855',35);am('buck',12);AU.play('gem')});
+  for(const[k,r,l]of[['lb','B','Шафа в казармі'],['lg','G','Верстак у гаражі'],['lk','K','Ящик кочегара'],['li','I','Комора їдальні']])g(k,r,r==='B'||r==='K'?.15:.85,.85,l,()=>{am('m855',35);am('bk',12);AU.play('gem')});
   g('va','H',.58,.03,'Вагова відомість',()=>SCN.note('vah38',()=>{F_().vidom38='k';persist()}));if(!s.an&&!s.f.gv)L.push(xa(s.gx[0]-1,s.gx[1],2,'Гвинтівка Андрія й 60 набоїв',()=>SCN.once('gv',()=>{am('m855',60);AU.play('gem');toast('Звідси видно всю залу')})));return L},
  prc(){const q=k=>{try{return max(20,round(tPrice(k)))}catch(e){return 300}};return this.p_||(this.p_={i_ifak:q('i_ifak'),i_f1:q('i_f1'),am:max(20,round((DB.m855?.pr||6)*30))})},
  buy(k,c){if(SAVE.cr<c){AU.play('deny');toast('Сова: «Запишу. Жартую. Ні.»');return}SAVE.cr-=c;if(k==='am')am('m855',30);else gv(k);persist();AU.play('coin')},
@@ -18227,7 +18244,7 @@ SCN.M[39]={cap:14,seal(){const s=R.s12;return[R.step>=1&&s.dead&&R.step<4?[G.d39
    if(s.b1>0)L.push(xa(s.pu[0]-.6,s.pu[1]+.7,1.5,'Кнопка «Перевірка звуку»',()=>{s.b1--;s.bz=R.t+6;AU.play('warn');AU.s('radio',{at:{x:s.dn[0],z:s.dn[1]},v:1});const a=s.si.filter(q=>q[2]).length;s.bzA=!a?0:OR[s.oi]?.[2]===4.5||s.oi===2?2:a===2?1:2;s.tr=0}));if(s.b2>0)L.push(xa(s.pu[0]+.6,s.pu[1]+.7,1.5,'Кнопка «Пожежа»',()=>{s.b2--;s.wet=R.t+7;AU.play('water');toast('Слизько всім');if(D_&&!D_.dn39)this.low(D_,5);for(const e of E)if(foe(e))e.stun=max(e.stun||0,2.5)}))}
   if(R.step===3&&!s.ta)L.push(xa(s.ce[0],s.ce[1]+1.8,2.6,'Сісти поруч',()=>{s.ta=1;SCN.cine('m39r1',()=>SCN.cine('m39s',()=>SCN.cine('m39r2',()=>{F_().novyirik='k';persist();if(R.step===3)nextStep()})))}));
   const g=(k,r,u,v,l,f)=>{if(!s.f[k])L.push(xa(...rmP(r,u,v),1.9,l,()=>SCN.once(k,f)))};
-  g('tl','A',.06,.3,'Телефон на стіні',()=>SCN.note('tel39'));g('pn','A',.9,.2,'Ящик охорони',()=>{am('m855',60);am('buck',10);AU.play('gem')});
+  g('tl','A',.06,.3,'Телефон на стіні',()=>SCN.note('tel39'));g('pn','A',.9,.2,'Ящик охорони',()=>{am('m855',60);am('bk',10);AU.play('gem')});
   if(R.step>=3){if(!s.f.zp)L.push(xa(s.ce[0]-1.7,s.ce[1]+.4,1.7,'Записник Лагутіна',()=>SCN.once('zp',()=>SCN.note('zap39',()=>{F_().zapys39='k';persist()}))));if(!s.f.kp)L.push(xa(s.ce[0]+1.7,s.ce[1]+.4,1.7,'Усередині капсули',()=>SCN.once('kp',()=>SCN.note('kap39'))))}
   if(R.step===4){if(SF('bulochky')&&!s.f.bu)L.push(xa(s.pu[0],s.pu[1]+.7,1.9,'Покласти булочки на пульт',()=>SCN.once('bu',()=>{F_().bulochky39='k';persist();SCNT.m39b=[['V','Доніс.'],['V','Скажи йому… А, ні. Нехай лежать.']];SCN.cine('m39b')})));if(!s.f.an)L.push(xa(s.ce[0],s.ce[1]+1.8,2,A4.an()==='m'?'Віра питає про Андрія':'Хтось іде',()=>SCN.once('an',()=>this.and_())))}return L},
  and_(){const a=A4.an();SCNT.m39v=a==='d'?[['rem','Андрій приходить сам, повільно, з палицею. Стає біля пульта.'],['an','Віро.'],['V','Сідай, коліно.'],['rem','Крес виходить і чекає за дверима. Крізь скло видно, що вони мовчать.']]:a==='n'?[['rem','Андрій стоїть у дверях і далі не йде.'],['an','Я тут постою.'],['V','Та я чую, що стоїш. Мазь мажеш?'],['an','Мажу.']]:SF('pokhovav')?[['V','Поруч, казав.'],['a1','Поруч. Під горобиною.'],['V','Прийняла.']]:[['V','А він де?'],['rem','Крес не відповідає.'],['V','Занеси його нагору, Кресе. Там дме.']];scnS().h.m39v=0;SCN.cine('m39v')},
@@ -18387,6 +18404,197 @@ function but(){const m=$('mis');let q=$('svt12');const y=SAVE.done>=40&&SCN.KIN[
 /* ---------- «Хто це?»: лише після «Дзвінка», після п'ятого вдалого рейду, за бажанням ---------- */
 {const w0=win;win=function(){if(SAVE.done>=40&&R.no!==40&&!R.fin&&SAVE.end2==='dz'){const f=F_();f.reid=(f.reid||0)+1;persist()}return w0()}}
 SCN.khto=()=>SAVE.end2==='dz'&&(SF('reid')||0)>=5&&!SF('khto');
+}
+
+/* mod/12/99maiak.js */
+/* ================= 12 · ЗАВДАННЯ МАЯКА Й СКРИНЬКИ З ПОВІТРЯ (сценарій 4.2.2, частина 9 «Маяк») =================
+   Вилазки мають від'ємні номери: SCN.M[-1]…, MIS[-1], PL[-1]. Так вони грають за правилами місій сценарію (точні вороги, знімок рейду), а в рахунок сорока місій не йдуть.
+   SCN.VYL[номер] = {f прапорець, on() чи відкрито, h що дає}. Прапорець у scnS().f: 'k' зроблено, 'vz' скриньку взято.
+   -1 лампа на даху · -2 загублена скринька · -3 міномет · -4 дорога · -5, -6 скриньки з повітря. Після титрів: 99posle.js */
+{
+const{set,mk:M_,B,C,gv,am,sol_}=SCN,xa=(x,z,r,l,f)=>({x,z,r,l,f}),F_=()=>scnS().f,SF=k=>SAVE.scn?.f?.[k],K_=[.08,.085,.09],ST=[.34,.36,.37],GR_=[.24,.30,.18];
+SCN.VYL={};
+/* вилазка: план знайомої місії з власним входом і виходом. Замків із ключами тут немає */
+SCN.vyl=(n,src,o,V,M)=>{PL[n]={...PL[src],...o,l:PL[src].l.replace(/:\d/g,':d')};MIS[n]={};SCN.VYL[n]=V;const m=SCN.M[src]||{};
+ M.mis={pl:1,cr:0,sol:0,ally:0,th:'town',dark:1,rooms:6,den:.8,lv:10,an:[],mobs:[['inf',5],['sol',1]],xk:['sol','hnd','inf1','inf2'],br:[],...M.mis};
+ SCN.M[n]={cap:10,inn:m.inn,sky:m.sky,...M};const b=SCN.M[n].build;SCN.M[n].build=function(){SCN.xa();R.s12.lz=[];b.call(this)};SCN.use(n)};
+const tk=dt=>{SCN.lzS(dt);SCN.fromS(dt)};
+/* скло, що світиться саме: не темніє разом із кімнатою */
+const lit=(r,c,x,y,z,rx=0,h=.02)=>{const m=new T.Mesh(new T.CylinderGeometry(r,r,h,20),new T.MeshBasicMaterial({color:new T.Color(...c)}));m.position.set(x,y,z);m.rotation.x=rx;m.own=1;scene.add(m);SCN.mesh.push(m);return m};
+/* парашут і ящик: видно здалеку */
+const par=(x,z)=>{M_([B(1.2,.7,.8,GR_,0,.35),B(1.24,.06,.84,[.5,.44,.2],0,.55),B(.5,.18,.03,[.86,.83,.74],0,.34,.41)],x,z,.3);M_([[new T.SphereGeometry(1.5,18,8,0,TAU,0,PI/2).scale(1,.34,1),[.78,.75,.66],new T.Matrix4().makeTranslation(-1.7,0,-.9)],...[-.5,0,.5].map(a=>B(1.6,.015,.015,[.7,.68,.6],-.7,.34,-.4+a*.3,a))],x,z,.3);G.prop.push({k:'_',x,z,r:.7,a:0,pl:2});/* маячок на кришці: скриньку видно в темряві */lit(.05,[1,.42,.10],x+.46,.76,z+.07,0,.10);SCN.glow(1.5,[.9,.34,.08]).position.set(x+.2,.03,z+.8)};
+/* узяти скриньку: раз. Загинув у цьому ж рейді, вона лишилась у місті */
+const box=(o,f,g,nx)=>xa(o[0],o[1]+.9,2,'Скринька Маяка',()=>doIt('srch',2.4,'Ремені й пломба',()=>SCN.once('box',()=>{F_()[f]='vz';g();persist();AU.play('gem');noise(o[0],o[1],16);nx()})));
+/* ---------- 1. ЛАМПА НА ДАХУ: 32 ---------- */
+SCN.vyl(-1,14,{ex:'A',st:'A'},{f:'lampaD',on:()=>SAVE.done>=22&&SAVE.done<28,h:'Друга скринька впаде у двір крамниці'},{
+ mis:{n:'Лампа на даху',p:'Постав на даху сигнальну лампу й утримай її хвилину.',s:[{t:'do',n:'Винеси лампу на дах'},{t:'do',n:'Утримай лампу'},{t:'reach',n:'Повертайся'}]},
+ plan(){const[x,z]=rmP('D',.5,.45);SCN.free(x,z,1.8,0)},
+ build(){const s=R.s12;[s.x,s.z]=rmP('D',.5,.45);s.T=60;for(const[k,o]of[['Y',{d:5,i:1}],['H',{d:2}],['U',{d:3,i:1}],['V',{d:2,i:1}],['S',{d:2,i:1}]])SCN.lazy(k,set(o))},
+ look(){const s=R.s12;SCN.lm1=M_([...[0,1,2].map(i=>[new T.CylinderGeometry(.022,.022,1.02,8),ST,new T.Matrix4().makeRotationY(i/3*TAU+.5).multiply(new T.Matrix4().makeTranslation(0,.48,.2)).multiply(new T.Matrix4().makeRotationX(-.38))]),C(.05,.16,K_,0,1.0),B(.06,.34,.06,ST,-.25,1.2),B(.06,.34,.06,ST,.25,1.2),B(.56,.06,.06,ST,0,1.05),C(.22,.26,[.27,.30,.20],0,1.24,0,PI/2-.5,.15),C(.235,.05,K_,0,1.305,.115,PI/2-.5),B(.34,.24,.22,GR_,.55,.12,.1),C(.018,.9,K_,.34,.03,.05,0)],s.x,s.z);SCN.ll1=lit(.19,[1,.95,.80],s.x,1.33,s.z+.155,PI/2-.5);SCN.ll1.visible=SCN.lm1.visible=!!s.f.on;SCN.lg1=SCN.glow(3.2,[.62,.52,.34]);SCN.lg1.position.set(s.x,.03,s.z+1.5);SCN.lg1.visible=!!s.f.on},
+ pts(){const s=R.s12;return R.step<2?[[s.x,s.z]]:[]},
+ xa(){const s=R.s12;return R.step===0?[xa(s.x,s.z,2,'Закріпити лампу на парапеті',()=>doIt('srch',3,'Тринога й акумулятор',()=>{SCN.once('on',()=>{SCN.lm1.visible=SCN.ll1.visible=SCN.lg1.visible=true;AU.play('power');nextStep()})}))]:[]},
+ step(n){if(n===1){noise(R.s12.x,R.s12.z,26);SCN.from('S',set({d:4,i:2}));SCN.from('U',set({d:2,i:1}));SCN.in(28,'dr')}},
+ dr(){SCN.from('V',set({d:2,i:1,hnd:2}))},
+ /* лампу збивають: поки заражений біля неї, хвилина стоїть */
+ tick(dt){tk(dt);const s=R.s12;if(R.step!==1)return;const near=E.some(e=>!e.dead&&!e.idle&&!e.ally&&e.k!=='nst'&&hypot(e.x-s.x,e.z-s.z)<1.9),far=hypot(P.x-s.x,P.z-s.z)>11;if(!near&&!far)s.T-=dt;for(const e of E)if(!e.dead&&!e.idle&&(e.k==='inf')&&e.id%3===0)e.lur=[s.x,s.z,R.t+1];R.txt=near?'Відбий їх від лампи':far?'Повернись до лампи':`Лампа світить: ${ceil(max(0,s.T))}\u00a0с`;if(s.T<=0)nextStep()}});
+/* ---------- 2. ЗАГУБЛЕНА СКРИНЬКА: 36, завод ---------- */
+SCN.vyl(-2,16,{st:'A',ex:'A'},{f:'skrZ',on:()=>SAVE.done>=23&&SAVE.done<30,h:'Оптика й сорок бронебійних'},{
+ mis:{n:'Загублена скринька',p:'Скринька впала на завод. Там повно заражених.',s:[{t:'do',n:'Знайди скриньку на заводі'},{t:'reach',n:'Винеси її вміст'}]},
+ plan(){const[x,z]=rmP('F',.5,.5);SCN.free(x,z,2.2,0)},
+ build(){const s=R.s12;[s.x,s.z]=rmP('F',.5,.5);for(const[k,o]of[['Y',{d:5,i:2,hnd:2}],['S',{d:3}],['M',{d:2,i:1}],['F',{d:9,i:4}]])SCN.lazy(k,set(o))},
+ look(){par(R.s12.x,R.s12.z)},pts(){const s=R.s12;return R.step===0?[[s.x,s.z]]:[]},
+ xa(){const s=R.s12;return R.step===0?[box([s.x,s.z],'skrZ',()=>{gv('s_acog');am('m995',40);toast('Оптика 4× і сорок бронебійних')},()=>nextStep())]:[]},
+ step(n){if(n===1){SCN.from('D',set({d:3,i:1}));SCN.from('M',set({d:3,i:1}))}},tick:tk});
+/* ---------- 3. МІНОМЕТ: 8 солдатів і 16 ---------- */
+SCN.vyl(-3,18,{st:'P',ex:'P'},{f:'minomet',on:()=>SAVE.done>=25&&SAVE.done<29,h:'У місії 29 «Омега» прийде без міномета'},{inn:'B',
+ mis:{n:'Міномет',p:'На пагорбі біля виїзду стоїть обслуга. Зніми її, доки не почали бити по площі.',s:[{t:'do',n:'Зніми обслугу міномета'},{t:'do',n:'Забери приціл міномета'},{t:'reach',n:'Повертайся'}]},
+ plan(){const[x,z]=rmP('W',.5,.45);SCN.free(x,z,1.8,.5)},
+ build(){const s=R.s12;[s.x,s.z]=rmP('W',.5,.45);s.mT=6;for(const[a,b]of[[-1.3,.4],[1.3,.3],[0,1.7],[-2.6,2]]){const e=SCN.add('sol',s.x+a,s.z+b,{born:0});if(e){e.idle=1;e.a=rnd(TAU);e.o3=1}}for(const[u,v]of[[.35,.4],[.65,.35],[.5,.75],[.8,.7]]){const[x,z]=rmP('Y',u,v),e=SCN.add('sol',x,z,{born:0});if(e){e.idle=1;e.a=0}}
+  for(const[k,o]of[['P',{d:4,i:1}],['R',{d:3,i:1}],['E',{d:3,i:1,hnd:1}],['B',{d:2}]])SCN.lazy(k,set(o))},
+ look(){const s=R.s12;SCN.mo3=M_([C(.07,1.35,K_,0,.72,0,-.55),B(.6,.06,.6,ST,0,.05,.35),C(.025,1,ST,-.28,.45,-.3,.35),C(.025,1,ST,.28,.45,-.3,.35),B(.14,.1,.1,[.2,.24,.2],.13,.95,-.1),...[0,1,2,3].map(i=>C(.055,.42,GR_,1.1+i*.16,.21,.1))],s.x,s.z)},
+ pts(){const s=R.s12,q=E.find(e=>e.o3&&!e.dead);return R.step===0?[q?[q.x,q.z]:[s.x,s.z]]:R.step===1?[[s.x,s.z]]:[]},
+ xa(){const s=R.s12;return R.step===1?[xa(s.x,s.z,2.3,'Зняти приціл',()=>doIt('srch',2.6,'Два гвинти',()=>{AU.play('gem');nextStep()}))]:[]},
+ /* обслуга, що бачить тебе здалеку, встигає вистрілити: позначка на землі за дві секунди */
+ tick(dt){tk(dt);const s=R.s12,L=E.filter(e=>e.o3&&!e.dead&&!e.sur);if(R.step===0){if(!L.length)nextStep();else if(L.some(e=>!e.idle)&&hypot(P.x-s.x,P.z-s.z)>12&&(s.mT-=dt)<0){s.mT=9;SCN.fall(P.x+rnd(-2,2),P.z+rnd(-2,2),2.4,140,2)}}}});
+/* ---------- 4. ДОРОГА: шість мін, 24 і патруль із п'яти ---------- */
+SCN.vyl(-4,18,{st:'X',ex:'X'},{f:'doroha',on:()=>SAVE.done>=27&&SAVE.done<40,h:'Після фіналу військові заїдуть цією дорогою'},{inn:'B',
+ mis:{n:'Дорога',p:'Після поїзда на переїзді поставили міни. Зніми всі шість.',s:[{t:'do',n:'Зніми міни на переїзді'},{t:'reach',n:'Повертайся'}]},
+ build(){const s=R.s12;s.mi=[];for(const[k,u,v]of[['W',.25,.5],['W',.7,.6],['Y',.3,.3],['Y',.65,.65],['E',.4,.5],['P',.6,.4]]){const[x,z]=rmP(k,u,v);SCN.free(x,z,1.1,0);s.mi.push([x,z,0])}for(const[k,o]of[['W',{d:4,i:1}],['Y',{d:5,i:2}],['E',{d:3,i:1,hnd:1}],['P',{d:4,i:1,hnd:2}]])SCN.lazy(k,set(o))},
+ look(){const s=R.s12;SCN.mm4=s.mi.map(([x,z,k])=>{const m=M_([C(.24,.07,[.30,.31,.20],0,.05),C(.10,.05,[.14,.14,.12],0,.10),C(.42,.03,[.30,.24,.17],0,.012)],x,z);m.visible=!k;return m})},
+ pts(){return R.step===0?R.s12.mi.filter(m=>!m[2]).sort((a,b)=>hypot(a[0]-P.x,a[1]-P.z)-hypot(b[0]-P.x,b[1]-P.z)).slice(0,2):[]},
+ xa(){return R.step===0?R.s12.mi.map((m,i)=>m[2]?null:xa(m[0],m[1],1.7,'Зняти міну',()=>doIt('srch',3.4,'Підривник',()=>this.off(i)))).filter(Boolean):[]},
+ off(i){const s=R.s12,m=s.mi[i];if(m[2])return;m[2]=1;SCN.mm4[i].visible=false;AU.play('gem');const n=s.mi.filter(m=>m[2]).length;if(n===3)SCN.once('pt',()=>{SCN.from('B',set({sol:5}));toast('З поста вийшов патруль',1)});if(n===6)nextStep()},
+ /* наступив: вибух. Навприсядки чи перекатом міну не зачепиш. Заражені й солдати теж підриваються */
+ tick(dt){tk(dt);const s=R.s12;s.mi.forEach((m,i)=>{if(m[2])return;const hit=!bot.on&&!P.crouch&&P.roll<=0&&hypot(P.x-m[0],P.z-m[1])<.5||E.some(e=>!e.dead&&!e.idle&&!e.ally&&hypot(e.x-m[0],e.z-m[1])<.38);if(hit){blast(m[0],m[1],2.6,150,'f',{self:55});this.off(i)}});if(R.step===0)R.txt=`Міни: ${s.mi.filter(m=>m[2]).length} з 6`}});
+/* ---------- скриньки з повітря: самому, двома вулицями ---------- */
+const d1=()=>(SF('potiah')??8)>=8?22:23;
+SCN.vyl(-5,11,{st:'A',ex:'A'},{f:'skr1',bx:1,on:()=>SAVE.done>=d1()&&SAVE.done<30,h:'Набої, картеч, бинти'},{inn:'H',
+ mis:{n:'Скринька на даху аптеки',p:'Дві вулиці від крамниці. На шум уже зійшлися.',s:[{t:'do',n:'Дійди до скриньки'},{t:'reach',n:'Донеси до крамниці'}]},
+ plan(){const[x,z]=rmP(SAVE.scn?.f?.potiah>=8?'P':'D',.5,.5);SCN.free(x,z,2,0)},
+ build(){const s=R.s12,k=(SF('potiah')??8)>=8?'P':'D';[s.x,s.z]=rmP(k,.5,.5);SCN.lazy(k,set({d:7,i:2}));SCN.lazy('S',set({d:3}));SCN.lazy('T',set({d:2,i:1}))},
+ look(){par(R.s12.x,R.s12.z)},pts(){const s=R.s12;return R.step===0?[[s.x,s.z]]:[]},
+ xa(){const s=R.s12;return R.step===0?[box([s.x,s.z],'skr1',()=>{am('m855',60);am('fmj',30);am('bk',20);gv('i_band',3);toast('90 набоїв, 20 картечі, бинти, банка кави й шкарпетки')},()=>nextStep())]:[]},tick:tk});
+SCN.vyl(-6,24,{st:'A',ex:'A'},{f:'skr2',bx:1,on:()=>SAVE.done>=28&&SAVE.done<40&&SF('lampaD')!=='k',h:'Набої, картеч, гранати'},{
+ mis:{n:'Друга скринька',p:'Впала за два квартали. Сутінки, вулиця не порожня.',s:[{t:'do',n:'Дійди до скриньки'},{t:'reach',n:'Донеси до крамниці'}]},
+ plan(){const[x,z]=rmP('E',.5,.6);SCN.free(x,z,2,0)},
+ build(){const s=R.s12;[s.x,s.z]=rmP('E',.5,.6);SCN.lazy('M',set({d:3,i:1}));SCN.lazy('E',set({d:3,i:2,hnd:1}))},
+ look(){par(R.s12.x,R.s12.z)},pts(){const s=R.s12;return R.step===0?[[s.x,s.z]]:[]},
+ xa(){const s=R.s12;return R.step===0?[box([s.x,s.z],'skr2',()=>{am('m855',60);am('fmj',30);am('bk',24);gv('i_f1',4);toast('90 набоїв, 24 картечі, чотири гранати')},()=>nextStep())]:[]},tick:tk});
+/* лампа стоїть: друга скринька сама падає у двір, її вміст у схроні */
+SCN.skrDvir=()=>{const f=F_();if(SAVE.done<28||f.lampaD!=='k'||f.skr2)return;f.skr2='vz';for(const[k,n]of[['m855',60],['fmj',30],['bk',24]])addAm(stAm(),mk(k,{n}));for(let i=0;i<4;i++){const g=mk('i_f1');if(!put(SAVE.stash,g)){SAVE.stash.h+=2;put(SAVE.stash,g)}}persist();setTimeout(()=>toast('Друга скринька впала у двір крамниці. Усе вже в схроні',1),900)};
+/* кінець вилазки */
+{const w0=win;win=function(){const v=!R.fin&&!R.rt&&scnA()&&SCN.VYL[R.no];if(v&&!v.bx&&v.f&&F_()[v.f]!=='vz'){F_()[v.f]='k';persist()}return w0()}
+ const d0=dieP;dieP=function(){const r=d0();if(S==='dead'&&R.s12?.f.box&&SCN.VYL[R.no]){delete F_()[SCN.VYL[R.no].f];persist()}return r}}
+/* ---------- де це в меню: екран «Контракти», перший розділ ---------- */
+SCN.vylOn=()=>Object.keys(SCN.VYL).map(Number).filter(n=>{const v=SCN.VYL[n];return v.on()&&(!v.f||!SF(v.f))}).sort((a,b)=>b-a);
+{const c0=ctrUI;ctrUI=function(){c0();const L=SCN.vylOn(),G_=(t,A)=>A.length?`<h4>${t}</h4>`+A.map(n=>`<button class="item cni" data-a="vyl" data-n="${n}"><span><b>${MIS[n].n}</b><small>${MIS[n].p}</small><small>${SCN.VYL[n].h}</small></span>${MIS[n].cr?`<em>${fm(MIS[n].cr)}</em>`:''}</button>`).join(''):'';$('cnl').insertAdjacentHTML('afterbegin',G_('Маяк',L.filter(n=>n>-7))+G_('Після титрів',L.filter(n=>n<-6)))};
+ ACT.vyl=b=>brief(+b.dataset.n);
+ const m0=menuUI;menuUI=function(){SCN.skrDvir();m0();const L=SCN.vylOn();if(!L.length)return;const q=$('mxt').querySelector('[data-a="ctr"] small');if(q)q.textContent=L[0]>-7?'Маяк: '+MIS[L[0]].n.toLowerCase():MIS[L[0]].n}}
+/* після першої скриньки: розмова біля прилавка */
+{const e0=SCN.evq;SCN.evq=()=>e0()||(SAVE.intro&&SAVE.met&&SF('skr1')==='vz'&&!scnS().h.e22b&&SAVE.done<30&&SCNT.e22b&&(()=>{try{return!localStorage.getItem(SVSrs.key())}catch{return 1}})()?'skr1':0);SCN.eve.skr1={L:()=>SCNT.e22b,end:h=>{scnS().h.e22b=h||1;persist()}}}
+}
+
+/* mod/12/99pokr.js */
+/* ================= 12 · ДОРОГІ ДОБРОВІЛЬНІ ПОКРАЩЕННЯ (сценарій 4.2.2, частина 10) =================
+   Продають Сова й Шайба: перші чотири після місії 25, решта після 28. Жодна місія їх не вимагає.
+   SAVE.scn.up[id]: 2 куплено, ще не був у рейді (можна повернути за повну ціну), 1 назавжди. SAVE.scn.rk резервний комплект */
+{
+const U={kar:[900,25,'Підсумок для картечі','Ще 20 патронів картечі з собою'],
+ shv:[1400,25,'Швидкий підсумок','Два магазини під рукою: перша перезарядка в бою на п’яту частину швидша'],
+ vst:[1800,25,'Точний верстак','Зброя після ремонту на верстаку зношується на чверть повільніше'],
+ mod:[2200,25,'Набір модулів Шайби','Один рідкісний модуль на вибір із трьох'],
+ rez:[2600,28,'Резервний комплект','Місце під другий зібраний рюкзак. Речі кладеш свої'],
+ kn2:[3200,28,'Захищений контейнер, другий рівень','Ще дві клітинки, які не втрачаються після смерті'],
+ br6:[4800,28,'Броня шостого класу під розмір','«Бастіон» на тобі легший на п’яту частину. Міцність та сама'],
+ kn3:[5500,28,'Захищений контейнер, третій рівень','Ще дві клітинки']},MD=['s_flir','s_scope','t_peq'];
+const up=()=>{const s=scnS();return s.up=s.up||{}},has=k=>SAVE.scn?.up?.[k];SCN.up=has;SCN.UP=U;
+/* ---------- дія ---------- */
+POK.f=q=>has('kar')?min(20,pch(q).it.reduce((a,i)=>a+(i.k==='bk'?i.n:0),0))*AMV['12']:0;
+/* «перша в бою»: двадцять секунд не перезаряджався */
+SCN.pRel=()=>{if(!has('shv')||!R||R.tr)return 1;const f=R.t-(P.rl12??-99)>20;P.rl12=R.t;return f?.8:1};
+POK.h=i=>has('br6')&&(i===SAVE.eq?.ar||R&&i===P?.q?.ar);
+const scH=()=>2+(has('kn2')?1:0)+(has('kn3')?1:0),scFix=()=>{const g=SAVE.eq?.sc;if(g&&g.h<scH())g.h=scH()};
+{const n0=newMission;newMission=function(...a){if(!SCN.zs)scFix();const r=n0(...a);if(!R.tr&&!SCN.zs){const u=SAVE.scn?.up;if(u)for(const k in u)u[k]=1}return r};const m0=menuUI;menuUI=function(){scFix();m0();if(has('rez')&&SAVE.scn.rk&&EQS.some(s=>SAVE.scn.rk[s]))$('mxt').insertAdjacentHTML('beforeend','<button data-a="rez12"><span><b>Резервний комплект</b><small>Поміняти з тим, що на мені</small></span></button>')}}
+/* ---------- резервний комплект: міняємо місцями; контейнер лишається на герої, видане Совою йде в схрон ---------- */
+const stash=i=>{delete i.x;delete i.y;if(!put(SAVE.stash,i)){SAVE.stash.h+=4;put(SAVE.stash,i)}};
+SCN.rez=()=>{const s=scnS(),a=SAVE.eq,b=s.rk||newEq();for(const k of EQS)if(a[k]?.fr){stash(a[k]);a[k]=null}b.sc=a.sc;s.rk={...a,sc:{w:2,h:2,it:[]}};SAVE.eq=b;kdTag(SAVE.eq);persist();AU.play('ui')};
+ACT.rez12=()=>{SCN.rez();toast('Комплекти поміняно місцями');show('menu')};
+/* ---------- купити й повернути ---------- */
+const need=k=>k==='kn3'&&!has('kn2')?'Спершу другий рівень':0;
+const buy=(k,m)=>{SAVE.cr-=U[k][0];up()[k]=2;if(k==='mod'){const i=mk(m);i.u12=1;stash(i);toast(DB[m].n+': у схроні')}scFix();AU.play('coin');persist()};
+const modI=()=>{for(const g of[SAVE.stash,SAVE.eq.pk,SAVE.eq.sc,...EQS.map(s=>SAVE.eq[s]?.g)])for(const i of g?.it||[]){if(i.u12)return()=>take(g,i)}return 0};
+/* чому не можна повернути; 0 якщо можна */
+const noB=k=>{if(up()[k]!==2)return'Уже був у рейді';if(k==='mod'&&!modI())return'Зніми модуль зі зброї й поклади в схрон';if(k==='rez'&&SAVE.scn.rk&&(EQS.some(s=>SAVE.scn.rk[s])||SAVE.scn.rk.pk?.it.length||SAVE.scn.rk.am?.it.length))return'Спершу забери речі з комплекту';if(k==='kn2'&&has('kn3'))return'Спершу поверни третій рівень';if(k==='kn2'||k==='kn3'){const h=scH()-1;if(SAVE.eq.sc.it.some(i=>(i.y||0)+sz(i)[1]>h))return'Звільни нижній ряд контейнера'}return 0};
+const back=k=>{if(k==='mod')modI()();delete up()[k];if(k==='vst')for(const i of[...SAVE.stash.it,...EQS.map(s=>SAVE.eq[s])])if(i?.vt)delete i.vt;if(k==='kn2'||k==='kn3')SAVE.eq.sc.h=scH();if(k==='rez')delete SAVE.scn.rk;SAVE.cr+=U[k][0];AU.play('coin');persist()};
+/* ---------- вікно ---------- */
+const el=document.createElement('div');el.id='pok12';document.body.append(el);document.head.insertAdjacentHTML('beforeend','<style>#pok12{position:fixed;inset:0;z-index:71;display:none;align-items:center;justify-content:center;background:rgba(6,9,12,.97);padding:18px}#pok12.on{display:flex}#pok12>div{width:min(560px,94vw);max-height:90vh;overflow:auto}#pok12 p{margin:0 0 12px;line-height:1.45;color:#dfe4e8}#pok12 .btn{display:block;width:100%;min-height:52px;text-align:left;margin:0 0 8px}#pok12 .btn small{display:block;opacity:.72;font-weight:400;line-height:1.35;margin-top:3px}#pok12 .btn em{float:right;font-style:normal;margin-left:10px}#pok12 .btn:disabled{opacity:.45}.pok12b{grid-column:1/-1;width:100%}</style>');
+const shut=()=>{el.className='';el.innerHTML='';if(S==='trader')shopUI()},open=(h,A)=>{el.innerHTML=`<div>${h}</div>`;el.className='on';el.querySelectorAll('[data-p]').forEach(b=>b.onclick=e=>{e.stopPropagation();A(b.dataset.p)})};
+SCN.pokr=()=>{const L=Object.keys(U).filter(k=>SAVE.done>=U[k][1]);open(`<p>На руках ${fm(SAVE.cr)}. До першого рейду покупку можна повернути за повну ціну.</p>${L.map(k=>{const[p,,n,d]=U[k],h=has(k),w=h?(h===2?noB(k)||'Повернути за повну ціну':'Куплено'):need(k)||(SAVE.cr<p?'Не вистачає грошей':0);return`<button class="btn" data-p="${k}" ${h?h===2&&!noB(k)?'':'disabled':w?'disabled':''}><em>${h?'є':fm(p)}</em>${n}<small>${d}${w?'. '+w:''}</small></button>`}).join('')}${has('rez')?'<button class="btn" data-p="swap">Поміняти комплекти місцями<small>Те, що на тобі, ляже в резерв, а резерв на тебе</small></button>':''}<button class="btn" data-p="">Назад</button>`,k=>{if(!k)return shut();if(k==='swap'){SCN.rez();toast('Комплекти поміняно місцями');return SCN.pokr()}if(has(k)){back(k);return SCN.pokr()}ask(k)})};
+/* лишається мало: Сова перепитує, але не забороняє */
+const ask=k=>{const go=m=>{buy(k,m);SCN.pokr()},pk=()=>k==='mod'?open(`<p>Один на вибір.</p>${MD.map(m=>`<button class="btn" data-p="${m}">${DB[m].n}</button>`).join('')}<button class="btn" data-p="">Назад</button>`,m=>m?go(m):SCN.pokr()):go();if(SAVE.cr-U[k][0]<1200)open(`<p><b>${WHO.S[0]}</b><br>А набої за що візьмеш?</p><button class="btn" data-p="1">Усе одно взяти<small>${U[k][2]}, лишиться ${fm(SAVE.cr-U[k][0])}</small></button><button class="btn" data-p="">Тоді потім</button>`,v=>v?pk():SCN.pokr());else pk()};
+ACT.pok12=()=>SCN.pokr();
+{const s0=shopUI;shopUI=function(){s0();if(SH_.mode==='buy'&&SAVE.done>=25&&SAVE.met){const n=Object.keys(U).filter(k=>SAVE.done>=U[k][1]&&!has(k)).length;$('tl').insertAdjacentHTML('afterbegin',`<button class="item pok12b" data-a="pok12"><span><b>Дорогі замовлення</b><small>${n?`Сова й Шайба, речей: ${n}`:'Усе куплено'}</small></span></button>`)}}}
+}
+
+/* mod/12/99posle.js */
+/* ================= 12 · ПІСЛЯ ТИТРІВ (сценарій 4.2.2, частина 12 «Рейди після титрів») =================
+   -7 східний кінець колії: солдатів стільки, скільки лишив вибір у місії 35 (і список із 37) · -8 місто, де прокинувся підвал, лише «Дзвінок»
+   SCN.zvk() хто на зв'язку за кінцівкою · SCN.zosh(n) зошит Сови: місія як спогад, без ризику й без нагороди · «Хто це?» */
+{
+const{set,sol_}=SCN,xa=(x,z,r,l,f)=>({x,z,r,l,f}),F_=()=>scnS().f,SF=k=>SAVE.scn?.f?.[k],pc=()=>SAVE.done>=40&&SCN.KIN[SAVE.end2],tk=dt=>{SCN.lzS(dt);SCN.fromS(dt)};
+/* платить як контракт десятої загрози; удруге лише після іншого виходу, як легкий контракт */
+const pay=()=>mkCtr('L',1+(SAVE.st?.c||0),10).cr;
+const east=()=>SF('domin')==='vypustyv'?ri(4,6):SF('spysok37')?ri(8,10):ri(11,14);
+SCN.vyl(-7,20,{st:'X',ex:'X'},{on:()=>!!pc()&&SF('pisl')!==-7,h:'Загін «Омеги», що не прийшов на точки'},{
+ mis:{n:'Східний кінець колії',p:'Тунель завалено. Ті, хто лишився, тримають платформу.',s:[{t:'do',n:'Вибий загін із платформи'},{t:'reach',n:'До виходу'}]},
+ build(){const s=R.s12,n=east();R.m.cr=pay();s.so=n;const A=['P','T','Q','Z'],c=[.34,.24,.24,.18].map(k=>floor(k*n));c[0]+=n-c.reduce((a,b)=>a+b,0);A.forEach((k,i)=>SCN.lazy(k,set({sol:c[i],d:i<3?3:0,i:i<3?1:0})));SCN.lazy('S',set({d:3,hnd:2}));s.dm=SF('domin')!=='vypustyv'&&!SF('dominP')?1:0},
+ pts(){const q=sol_().sort((a,b)=>SCN.dP(a)-SCN.dP(b))[0],h=this.hu();return R.step===0?[q?[q.x,q.z]:rmP('P',.5,.5),...(q?[]:[rmP('T',.5,.5),rmP('Q',.3,.5)])]:h&&!h.gone?[[h.x,h.z]]:[]},
+ bt(){const s=R.s12,q=sol_()[0];return R.step===0?[q?[q.x,q.z]:rmP((s.lz[0]||['P'])[0],.5,.5)]:[]},
+ hu(){return E.find(e=>e.id===R.s12.hu)},
+ xa(){const h=this.hu();return h&&!R.s12.f.vz?[xa(h.x,h.z,2.2,'Зв’язати майора',()=>doIt('srch',1.6,'Ремінь',()=>SCN.once('vz',()=>{R.s12.dv=1;AU.play('gem');toast('Дьомін іде з тобою');})))]:[]},
+ /* лишився сам: виходить із піднятими руками */
+ tick(dt){tk(dt);const s=R.s12,h=this.hu();if(h&&s.dv)SCN.foll(h);if(R.step===0){const n=sol_().length+s.lz.reduce((a,l)=>a+l[1].split(' ').filter(t=>t==='sol').length,0)+(s.fq?.length||0);R.txt=`Солдатів лишилось: ${n}`;if(!n&&R.t>4){if(s.dm){const[x,z]=rmP('T',.7,.5),e=SCN.civ(x,z,'Дьомін',[]);if(e){e.hold=1;s.hu=e.id;toast('Майор Дьомін лишився сам. Руки підняв',1)}}nextStep()}}}});
+SCN.vyl(-8,24,{st:'A',ex:'A',ns:'RE'},{on:()=>pc()&&SAVE.end2==='dz'&&SF('pisl')!==-8,h:'Коріння порвало дріт, і під будинками щось ворухнулось'},{
+ mis:{n:'Підвал прокинувся',p:'Два гнізда в місті, під піцерією й у провулку.',s:[{t:'nests',c:2,n:'Знищ гнізда'},{t:'reach',n:'До виходу'}]},
+ build(){R.m.cr=pay();for(const[k,o]of[['M',{d:6,i:3}],['S',{d:3,i:1}],['E',{d:4,i:2,hnd:1}],['R',{d:4,i:2}]])SCN.lazy(k,set(o))},
+ kill(e){if(e.k==='nst')SCN.from(pick(['S','M']),set({d:4,i:2,hnd:1}))},tick:tk});
+{const w0=win;win=function(){if(!R.fin&&!R.rt&&!SCN.zs){if(R.no===-7&&R.s12.dv){F_().dominP='k';setTimeout(()=>toast('У наметі Маяка хтось знов просить чаю'),2600)}if(SAVE.done>=40)F_().pisl=R.no<-6?R.no:0;persist()}return w0()}}
+ 
+WHO.pdar=WHO.pdar||['Дарина','#cfe0ff'];WHO.pdom=WHO.pdom||['Домовик','#d8c29a'];WHO.an=WHO.an||['Андрій','#c9d3da'];
+const LN={pt:[[['pdar','Я на зв’язку. Низ завалило, йди старим ходом Панаса.']],[['pdar','Чую тебе. Ходом Панаса, і голову бережи, там низько.']]],
+ dz:[[['V','Диспетчерська, слухаю. Нижче тринадцятого дроту нема, там я тебе не почую.']],[['V','Диспетчерська. Записала, що вийшов. Повернешся, подзвони.']]],
+ nz:[[['V','Ти вже внизу, тобі ближче. Іди, я слухаю.']],[['V','Дарина біля приладу. Іди, поки стрілка лежить.']]],
+ zz:[[['V','Ліворуч коротше.'],['an','Праворуч. Ліворуч я вже ходив.'],['V','От і видно, що ходив.']],[['an','Драбиною швидше.'],['V','Тобі швидше. А йому з рюкзаком.'],['an','Добре. Сходами.']]],
+ tk:[[['V','Сьогодні на зміні я. Іди.']],[['an','Сьогодні я. Праворуч, і не поспішай.']],[['pdom','Ліворуч, тоді прямо. Що? У праве кажи. От же навушник.']]]};
+SCN.zvk=()=>pc()?LN[SAVE.end2]:null;
+{const n0=newMission;newMission=function(mi,deep,obj,...z){const r=n0(mi,deep,obj,...z),L=!SCN.zs&&!R.tr&&(deep||obj&&!obj.tr||mi<-6)&&SCN.zvk();if(L){const q=pick(L);if(R.s12){SCN.D.pzv={n:0,w:1,L:q};delete scnS().h.pzv;SCN.say('pzv')}else for(const l of q)RQ.push(l)}return r}}
+/* меню після титрів: хто на зв'язку й де крамниця */
+{const m0=menuUI;menuUI=function(){m0();const k=pc();if(!k||$('mis').querySelector('.zv12'))return;$('mis').querySelector('p')?.insertAdjacentHTML('afterend',`<p class="zv12">${k.z.slice(0,2).join(' ')}</p>`)}}
+/* ---------- зошит Сови ----------
+   Гра на час спогаду нічого не записує (NOP), а після нього вертає збереження таким, яким воно було */
+const WH={pt:'Зошит на прилавку. Сова читає вголос і перебріхує, Дарина виправляє.',dz:'Зошит у будці, біля лампи. Крес читає Вірі.',nz:'Зошит приїхав у кошику на мотузці. Читають унизу, удвох.',zz:'Зошит у крамниці, копія в Андрія. Він дописує на полях.',tk:'Зошит на прилавку, між кухликами. Читає той, хто сьогодні нагорі.'};
+const el=document.createElement('div');el.id='zos12';document.body.append(el);document.head.insertAdjacentHTML('beforeend','<style>#zos12{position:fixed;inset:0;z-index:72;display:none;align-items:center;justify-content:center;background:rgba(4,6,8,.9);padding:18px}#zos12.on{display:flex}#zos12>div{width:min(520px,94vw);max-height:88vh;overflow:auto}#zos12 p{margin:0 0 12px;line-height:1.45;color:#dfe4e8}#zos12 .btn{display:block;width:100%;min-height:46px;text-align:left;margin:0 0 8px}#zos12 h4{margin:14px 0 8px}</style>');
+const shut=()=>{el.className='';el.innerHTML=''},open=(h,A)=>{el.innerHTML=`<div>${h}</div>`;el.className='on';el.querySelectorAll('[data-z]').forEach(b=>b.onclick=e=>{e.stopPropagation();const z=b.dataset.z;shut();A(z)})};
+SCN.zoshU=()=>open(`<p>${WH[SAVE.end2]||WH.pt}</p><p>Місія буде такою, якою була, з тим самим босом. Це спогад: зброю дає сторінка, нічого не втратиш і нічого не винесеш.</p>${[1,2,3,4].map(a=>`<h4>Акт ${a}</h4>`+Array.from({length:10},(_,i)=>(a-1)*10+i+1).map(n=>`<button class="btn" data-z="${n}">${n}. ${MIS[n].n}</button>`).join('')).join('')}<button class="btn" data-z="">Закрити зошит</button>`,z=>{if(z)SCN.zosh(+z)});
+/* спорядження сторінки: за актом, однакове для всіх */
+const kitZ=n=>{const q=newEq(),a=actOf(n),W=[['mp5','m_mp5','fmj'],['mp5','m_mp5','fmj'],['m4','m_ar30','m855'],['m4','m_ar30','m855']][a]||['m4','m_ar30','m855'];q.w1=kit(...W);q.w3=kit('f12','m_f12','pst');q.rg=mk('a_rig');q.bp=mk('b_day');q.ar=mk(a>1?'a_plate':'a_soft');if(a>1)q.hd=mk('h_fast');for(let i=0;i<4;i++)give(q,fillMag(mk(W[1]),W[2]),1);addAm(pch(q),mk(W[2],{n:150}));addAm(pch(q),mk('pst',{n:36}));for(const k of['i_band','i_ifak','i_tour','i_f1','i_f1'])give(q,mk(k));return q};
+const swap=o=>{for(const k in SAVE)delete SAVE[k];Object.assign(SAVE,o)};
+let zw=0;SCN.zosh=n=>{if(SCN.zs||zw)return;zw=1;persist();Promise.resolve(SVSnow()).catch(()=>0).then(async()=>{/* попереднє завантаження ще може добігати: enter тоді мовчки відмовить */while(LDS.on)await new Promise(r=>setTimeout(r,80));zw=0;SCN.zs={n,sv:clone(SAVE),np:NOP};NOP=1;const h=scnS().h;for(const id in SCN.D)if(SCN.D[id].n===n)delete h[id];for(const id in h)if(id.startsWith('m'+n)&&!/\d/.test(id['m'.length+String(n).length]||''))delete h[id];SAVE.eq=n===1&&typeof m1Kit==='function'?m1Kit():kitZ(n);SAVE.en=SAVE.wt=100;SAVE.opt.dfc=1;try{enter(n)}catch(e){back();throw e}})};
+const back=()=>{const z=SCN.zs;if(!z)return;SCN.zs=null;swap(z.sv);NOP=z.np};
+const fin=ok=>{const n=SCN.zs.n;RQ=[];rqT=0;$('rad').classList.remove('on');AU.hush?.();open(`<p><b>${n}. ${MIS[n].n}</b></p><p>${ok?'Сторінку дочитано.':'Тут у зошиті пляма від чаю. Насправді було інакше.'}</p>${ok?'':'<button class="btn" data-z="r">Перечитати з початку</button>'}<button class="btn" data-z="c">Закрити зошит</button>`,z=>{back();show('menu');if(z==='r')SCN.zosh(n)})};
+{const w0=win;win=function(){if(!SCN.zs)return w0();if(R.fin)return;R.fin=1;S='trans';fin(1)}
+ const o0=overUI;overUI=function(){if(!SCN.zs)return o0();S='trans';fin(0)}
+ /* вийшов через паузу чи відступив */const r0=rtUI;rtUI=function(){if(!SCN.zs)return r0();if(R.fin)return;R.fin=1;S='trans';fin(1)}
+ const s0=show;show=function(k,...a){if(SCN.zs&&['menu','trader','stash','base','map','ctr'].includes(k)&&R)back();return s0(k,...a)}}
+ACT.zosh=()=>SCN.zoshU();
+{const c0=ctrUI;ctrUI=function(){c0();if(pc())$('cnl').insertAdjacentHTML('beforeend',`<h4>Зошит Сови</h4><button class="item" data-a="zosh"><span><b>Перечитати місію</b><small>Спогад: без ризику й без нагороди</small></span></button>`)}}
+/* ---------- «Хто це?» : підказує лише Шайба, мітки немає ---------- */
+SCN.SPEC.khto=cb=>SCN.run('k_kh',()=>{const f=F_();f.khto='k';f.khtoR=SF('reid')||0;persist();cb(1)});
+SCN.topic('Глянути на будку біля лампи',40,'khto',()=>!!SCN.khto());
+SCN.topic('Посидіти з Рисем',40,'khtoR',()=>SF('khto')==='k'&&SF('khtoR')===(SF('reid')||0));
+SCN.SPEC.khtoR=cb=>SCN.run([['R','Говорили?'],['a1','Говорили.']],()=>cb(1));
+{const e0=SCN.evq;SCN.evq=()=>{const q=e0();if(q)return q;if(!(SAVE.intro&&SAVE.met))return 0;if(SCN.khto()&&!scnS().h.khtoS)return'khtoS';return SF('khto')==='k'&&!scnS().h.khto2&&(SF('reid')||0)>SF('khtoR')?'khto2':0};
+SCN.eve.khtoS={L:()=>[['sh','Лампа в будці сьогодні чогось блимає.']],end:()=>{scnS().h.khtoS=1;persist()}};SCN.eve.khto2={L:()=>SCNT.k_kh2,end:()=>{scnS().h.khto2=1;persist()}}}
 }
 
 /* mod/13/modeli.js */

@@ -31,6 +31,7 @@ export function legal(h) {
   for (const [a, b] of Object.entries(NAMES)) h = h.split(`n:'${a}'`).join(`n:'${b}'`);
   for (const [a, b] of WK) h = a instanceof RegExp ? h.replace(a, b) : h.split(a).join(b);
   h = h.split('Глушник до Форт-12').join('Глушник до пістолета').split('Для Форт-12.').join('Для «Оберега».').split(".replace('Desert Eagle','D. Eagle')").join('');
+  h = h.split("row('Форт-12'").join("row('Оберіг-12'").split('Форт-12, наш').join('«Оберіг-12», наш');
   // запобіжник: жодної марки в тексті, який бачить гравець
   const bad = [];
   for (const m of h.matchAll(/'([^'\n\\]{2,400})'|`([^`\n]{2,300})`/g)) { const t = m[1] ?? m[2]; if (t.length < 400 && /[А-Яа-яІіЇїЄєҐґ]|n:/.test(t) && BRAND.test(t)) bad.push(t.slice(0, 120)); }

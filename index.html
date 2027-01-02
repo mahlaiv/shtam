@@ -13,13 +13,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Штам">
 <script>/* оновлення: гра сама перевіряє нову версію, показує хід завантаження й пропонує перезапуск */
-(()=>{const V='5fd31b0b',sw=navigator.serviceWorker;window.SHTAM_V=V;if(!sw||!window.caches||window.NAT)return;let el,done=0,busy=0;
+(()=>{const V='8ee6adac',sw=navigator.serviceWorker;window.SHTAM_V=V;if(!sw||!window.caches||window.NAT)return;let el,done=0,busy=0;
 const vis=()=>['title','menu'].some(i=>document.getElementById(i)?.classList.contains('on'));
 const chip=(t,f)=>{if(!el){el=document.createElement('button');el.id='upd';el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 6px);z-index:60;border:0;border-radius:4px;padding:9px 16px;min-height:40px;font:600 14px system-ui,sans-serif;color:#120c04;background:#f0b957;white-space:nowrap';document.body.append(el)}el.textContent=t;el.onclick=f||null;el.style.opacity=f?1:.82};
 setInterval(()=>{if(el)el.style.display=vis()?'':'none'},400);
 async function look(){if(done||busy||!navigator.onLine)return;busy=1;try{const j=await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();if(j.v&&j.v!==V){const c=await caches.open('shtam-7'),need=[];for(const f of j.f)if(!await c.match(f[0]))need.push(f);const all=j.n+need.reduce((a,f)=>a+f[1],0);let n=0;const get=async(url,key,size)=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw 0;const R=r.body.getReader(),P=[];let m=0;for(;;){const{done:d,value:x}=await R.read();if(d)break;P.push(x);m+=x.length;n+=x.length;chip('Нова версія: '+Math.min(99,Math.round(n/all*100))+' %')}if(m!==size)throw 0;await c.put(key,new Response(new Blob(P),{headers:{'content-type':key==='./'?'text/html; charset=utf-8':'application/octet-stream'}}))};/* докачуємо лише частини, що змінились; сторінку міняємо останньою */for(const f of need)await get(f[0],f[0],f[1]);await get('./?up='+j.v,'./',j.n);for(const f of['manifest.webmanifest','icon-180.png'])await c.delete(f);done=1;const go=()=>window.__re?window.__re():location.reload();if(document.getElementById('title')?.classList.contains('on'))go();else chip('Нова версія готова. Перезапустити',go)}}catch(e){el?.remove();el=null}busy=0}
 addEventListener('load',()=>{sw.register('sw.js',{updateViaCache:'none'}).catch(()=>{});setTimeout(look,9000);const keep=async()=>{if(!window.__full){setTimeout(keep,3000);return}try{const c=await caches.open('shtam-7');/* гра завантажилась повністю: тепер її можна відкривати без мережі */if(!await c.match('./')){const j=await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();if(j.v===V){const r=await fetch('./?up='+V,{cache:'no-store'});if(r.ok){const b=await r.blob();if(b.size===j.n)await c.put('./',new Response(b,{headers:{'content-type':'text/html; charset=utf-8'}}))}}}/* зайві частини старих версій */const k=new Set((window.__pf||[]).map(f=>new URL(f[0],location.href).href));if(k.size&&!done)for(const q of await c.keys())if(/\/d\/[0-9a-f]+\.bin$/.test(q.url)&&!k.has(q.url))await c.delete(q)}catch(e){}if((keep.n=(keep.n||0)+1)<6)setTimeout(keep,9000*keep.n)};setTimeout(keep,4000);setInterval(look,18e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()})})})()</script>
-<script>(()=>{const d=document.createElement('div');d.id='bnum';d.textContent='Збірка 5fd31b0b';d.style.cssText='position:fixed;right:6px;top:calc(env(safe-area-inset-top) + 4px);z-index:59;font:11px system-ui,sans-serif;color:#9a9a9a;opacity:.8;pointer-events:none';addEventListener('DOMContentLoaded',()=>{document.body.append(d);setInterval(()=>{d.style.display=['title','menu'].some(i=>document.getElementById(i)?.classList.contains('on'))?'':'none'},400)})})()</script>
+<script>(()=>{const d=document.createElement('div');d.id='bnum';d.textContent='Збірка 8ee6adac';d.style.cssText='position:fixed;right:6px;top:calc(env(safe-area-inset-top) + 4px);z-index:59;font:11px system-ui,sans-serif;color:#9a9a9a;opacity:.8;pointer-events:none';addEventListener('DOMContentLoaded',()=>{document.body.append(d);setInterval(()=>{d.style.display=['title','menu'].some(i=>document.getElementById(i)?.classList.contains('on'))?'':'none'},400)})})()</script>
 <style>
 /* Unbounded © 2022 The Unbounded Project Authors; Onest © 2021 The Onest Project Authors. SIL Open Font License 1.1, scripts.sil.org/OFL */
 
@@ -9190,7 +9190,7 @@ function ai2(e,dt,T0,d,dx,dz,ux,uz,see,sp,path){let vx=0,vz=0,fa=atan2(dx,dz);co
   const[a,b]=path();vx=a*sp*(1+ph*.22);vz=b*sp*(1+ph*.22);if(d<e.r+1.2){vx=vz=0;if(e.cd<=0){e.cd=1.5;e.frz=.35;setA(e,'atk',1,1.7);strike(e,.34,e.r+1.8)}}break}}
  return[vx,vz,fa]}
 /* звукові хвилі Хору */
-function wavesT(dt){if(!R.wv2?.length)return;for(const w of R.wv2){w.r+=dt*6.4;for(let i=0;i<26;i++){const a=i/26*TAU+w.r*.2;/* фронт хвилі здіймає пил і видний на будь-якій підлозі: самого додавання світла на світлих плитах не було видно, і ухилятися було нема від чого */const f=min(1,(15.5-w.r)/5);/* рвані клуби, а не рівне коло: кожен має свою відстань, розмір і густину */const g=sin(i*12.9898+w.x*3+w.z*7)*43758.5,n=g-floor(g),m=(n*7.31)%1,q=w.r-n*.95,z=1.4+m*1.5+w.r*.07;dq(bb,w.x+cos(a+m*.2)*q,.2+m*.45,w.z+sin(a+m*.2)*q,z,1,.29,.265,.23,(.30+.42*n)*f,.8,a+m*6)}if(AIX.on)AIX_impWave(w,dt);const q=hypot(P.x-w.x,P.z-w.z);if(!w.h&&abs(q-w.r)<.42&&los(w.x,w.z,P.x,P.z)){w.h=1;if(P.roll>0||P.act?.k==='roll')dodgeOk(null);else{hitP(w.d,null,w.x,w.z,{ex:1});P.web=max(P.web,.6)}}}R.wv2=R.wv2.filter(w=>w.r<15)}
+function wavesT(dt){if(!R.wv2?.length)return;for(const w of R.wv2){if(w.k&&ruwStep(w,dt))continue;w.r+=dt*6.4;for(let i=0;i<26;i++){const a=i/26*TAU+w.r*.2;/* фронт хвилі здіймає пил і видний на будь-якій підлозі: самого додавання світла на світлих плитах не було видно, і ухилятися було нема від чого */const f=min(1,(15.5-w.r)/5);/* рвані клуби, а не рівне коло: кожен має свою відстань, розмір і густину */const g=sin(i*12.9898+w.x*3+w.z*7)*43758.5,n=g-floor(g),m=(n*7.31)%1,q=w.r-n*.95,z=1.4+m*1.5+w.r*.07;dq(bb,w.x+cos(a+m*.2)*q,.2+m*.45,w.z+sin(a+m*.2)*q,z,1,.29,.265,.23,(.30+.42*n)*f,.8,a+m*6)}if(AIX.on)AIX_impWave(w,dt);const q=hypot(P.x-w.x,P.z-w.z);if(!w.h&&abs(q-w.r)<.42&&los(w.x,w.z,P.x,P.z)){w.h=1;if(P.roll>0||P.act?.k==='roll')dodgeOk(null);else{hitP(w.d,null,w.x,w.z,{ex:1});P.web=max(P.web,.6)}}}R.wv2=R.wv2.filter(w=>w.r<(w.k?17:15))}
 
 /* ================= КОМП'ЮТЕР І ГЕЙМПАД ================= */
 const PCM={on:0,pad:0,mx:0,my:0,rmb:0,lmb:0,b:[],nav:0};
@@ -11947,6 +11947,7 @@ TST.add(
  {id:'stai',n:'Ткачі, гончаки, Смоляний, близнята, кадила: рухи',t:'Один вид у порожніх кімнатах. Дивись на підготовку, стрибок, приземлення, калюжі смоли й спор.',q:'ai=1&ruh=1',ar:ar(['ara','hnd','tar','blz','kdl']),V:[{n:'Ткачі',after:()=>TST.foes('ara',2,8,20)},{n:'Гончаки',after:()=>TST.foes('hnd',4,8,20)},{n:'Смоляний',after:()=>TST.foes('tar',1,7,18)},{n:'Близнята',after:()=>TST.foes('blz',1,7,18)},{n:'Кадила',after:()=>TST.foes('kdl',2,7,18)}]},
  {id:'omeha',n:'«Омега», Кравець і оживлення',t:'Кравець шиє мертвих: убий кількох заражених і дай йому підійти, тоді спробуй перервати влучаннями. Загін: дивись на стійку, визирання, щит і реакцію на смерть напарника.',q:'ai=1&ruh=1',ar:ar(['krv','sol','inf']),V:[{n:'Кравець і заражені',after:()=>{TST.foes('inf',4,6,16);TST.foes('krv',1,9,18)}},{n:'Загін «Омеги»',after:()=>TST.foes('sol',4,10,22)},{n:'Щитоносець і двоє',after:()=>{TST.foes('sol',1,9,16,{role:'shd'});TST.foes('sol',2,11,20)}}]},
  {id:'cherhovyi',n:'Черговий зі щитом, місія 5',t:'Він стоїть перед тобою. Роздивись його спереду й ззаду, замани його до стіни й збий щит.',mi:5,after(){const b=E.find(e=>e.b5),f=TST.free(P.x,P.z,5,8,1)[0];if(b&&f){b.x=f[0];b.z=f[1];b.a=Math.atan2(P.x-b.x,P.z-b.z)}}},
+ {id:'khor',g:'ch',n:'Хор, Солістки й звукові хвилі',t:'Дивись на вдих, коротку паузу й викид. Хор б’є лише вперед: зайди йому за спину. Кожна Солістка кричить по-своєму. Від хвилі рятує перекат назустріч або вбік.',q:'ai=1&ruh=1',ar:ar(['hor','scr']),V:[{n:'Хор',after:()=>TST.foes('hor',1,8,20,{boss:1})},{n:'Одна Солістка',after:()=>TST.foes('scr',1,7,18,{boss:1})},{n:'Три Солістки',after:()=>TST.foes('scr',3,8,20,{boss:1})}]},
  {id:'shchytok',g:'mg',o:-1,n:'Щиток ліфта в місії 1',t:'Герой стоїть біля щитка в самій місії, без вступу.',mi:1,at:1,cl:14},
  {id:'vorohy',g:'vr',n:'Будь-який ворог',t:'Один вид ворогів у порожніх кімнатах, без сюжету.',ar:ar(KIND.map(q=>q[0])),V:KV},
  {id:'baza',g:'ba',base:1,n:'База з грошима',t:'50 000 ₴, 20 місій пройдено: крамниця, схрон, верстак, покращення.',sv:{done:20},run(){for(let i=1;i<41;i++)scnS().h['e'+i]=1;show('menu')}},
@@ -13323,10 +13324,10 @@ function AIX_impWave(w,dt){RND.look(()=>{const Q=[.2,.35,.6,1,1.2][qT()],hx=P.x-
 /* дрижання повітря: фронт хвилі заломлює картинку, наче спека. Нічого не малює, лише зсуває; край нерівний. Працює там, де є глибина кадру (не в економному режимі) */
 const AIX_impV={n:{value:0},w:null,c:null,iv:null,V:null};
 function AIX_impAir(){const m=POST?.fin,D=AIX_impV;if(!m||D.m===m)return;const s=m.fragmentShader,a='float ca=(.0009',i=s.indexOf(a),j=s.indexOf('void main(){');D.m=m;if(i<0||j<0){console.error('AIX_impAir: немає місця в шейдері');return}
- D.w={value:[0,1,2,3].map(()=>new T.Vector4())};D.c={value:[0,1,2,3].map(()=>new T.Vector2())};D.iv={value:new T.Matrix4()};D.V=new T.Vector3();
- Object.assign(m.uniforms,{aWn:D.n,aWw:D.w,aWc:D.c,aWi:D.iv});
- m.fragmentShader=s.slice(0,j)+'uniform int aWn;uniform vec4 aWw[4];uniform vec2 aWc[4];uniform mat4 aWi;\n'+s.slice(j,i)+`if(aWn>0){vec4 g=aWi*vec4(U*2.-1.,texture2D(td,U).r*2.-1.,1.);g/=g.w;vec2 o=vec2(0.);for(int i=0;i<4;i++){if(i>=aWn)break;vec4 w=aWw[i];vec2 d=g.xz-w.xy;float l=length(d),a=atan(d.y,d.x),n=.5+.28*sin(a*5.+w.x)+.22*sin(a*11.-w.y*2.+w.z);float x=(l-w.z+n*.9)/1.15;if(abs(x)>1.6)continue;vec2 v=(U-aWc[i])*vec2(rs.x/rs.y,1.);v/=max(length(v),.02);o+=v*vec2(rs.y/rs.x,1.)*sin(x*7.+g.y*3.)*exp(-x*x*2.2)*(.45+.55*n)*w.w;}U+=o;}`+s.slice(i);m.needsUpdate=true}
-{const p0=paint;paint=function(sc,cm,o){const D=AIX_impV;if(AIX.on&&POST&&!SAVE.opt.eco){AIX_impAir();if(D.w){let n=0;if(sc===scene&&POST.lite===0&&R?.wv2?.length){D.iv.value.multiplyMatrices(cm.matrixWorld,cm.projectionMatrixInverse);for(const w of R.wv2){if(n>3)break;D.V.set(w.x,.8,w.z).project(cm);D.c.value[n].set(D.V.x*.5+.5,D.V.y*.5+.5);D.w.value[n].set(w.x,w.z,w.r,.009*min(1,(15.5-w.r)/5)*(SAVE.opt.clm?.35:1));n++}}D.n.value=n}}return p0(sc,cm,o)}}
+ D.w={value:[0,1,2,3].map(()=>new T.Vector4())};D.d={value:[0,1,2,3].map(()=>new T.Vector4(0,0,-2,7))};D.c={value:[0,1,2,3].map(()=>new T.Vector2())};D.iv={value:new T.Matrix4()};D.V=new T.Vector3();
+ Object.assign(m.uniforms,{aWn:D.n,aWw:D.w,aWc:D.c,aWd:D.d,aWi:D.iv});
+ m.fragmentShader=s.slice(0,j)+'uniform int aWn;uniform vec4 aWw[4];uniform vec2 aWc[4];uniform vec4 aWd[4];uniform mat4 aWi;\n'+s.slice(j,i)+`if(aWn>0){vec4 g=aWi*vec4(U*2.-1.,texture2D(td,U).r*2.-1.,1.);g/=g.w;vec2 o=vec2(0.);for(int i=0;i<4;i++){if(i>=aWn)break;vec4 w=aWw[i];vec2 d=g.xz-w.xy;float l=length(d),a=atan(d.y,d.x),n=.5+.28*sin(a*5.+w.x)+.22*sin(a*11.-w.y*2.+w.z);float x=(l-w.z+n*.9)/1.15;if(abs(x)>1.6)continue;vec2 v=(U-aWc[i])*vec2(rs.x/rs.y,1.);v/=max(length(v),.02);o+=v*vec2(rs.y/rs.x,1.)*sin(x*aWd[i].w+g.y*3.)*exp(-x*x*2.2)*(.45+.55*n)*w.w*smoothstep(aWd[i].z-.1,aWd[i].z+.16,dot(d/max(l,.01),aWd[i].xy));}U+=o;}`+s.slice(i);m.needsUpdate=true}
+{const p0=paint;paint=function(sc,cm,o){const D=AIX_impV;if(AIX.on&&POST&&!SAVE.opt.eco){AIX_impAir();if(D.w){let n=0;if(sc===scene&&POST.lite===0&&R?.wv2?.length){D.iv.value.multiplyMatrices(cm.matrixWorld,cm.projectionMatrixInverse);for(const w of R.wv2){if(n>3)break;D.V.set(w.x,.8,w.z).project(cm);D.c.value[n].set(D.V.x*.5+.5,D.V.y*.5+.5);if(w.k)D.d.value[n].set(sin(w.a),cos(w.a),w.c,w.C?w.C.f:9.5);else D.d.value[n].set(0,0,-2,7);D.w.value[n].set(w.x,w.z,w.r,(w.k?.0135*clamp((17-w.r)/8,0,1)*(w.C?w.C.h:1.6):.009*min(1,(15.5-w.r)/5))*(SAVE.opt.clm?.35:1));n++}}D.n.value=n}}return p0(sc,cm,o)}}
 
 /* mod/05/aikey.js */
  
@@ -13587,10 +13588,10 @@ const AIX_GT=3.3,AIX_gust=t=>{const u=AIX_GT-t-.55;if(u<0||t<0)return 0;const p=
 /* потік тягне героя; стіна й перекат рятують. Повертає, чи тягне */
 function AIX_drag(e,y,v,dt,r=11){const dx=e.x-P.x,dz=e.z-P.z,q=AIX_hy(dx,dz)||1;if(P.hp<=0||v<=0||q>r||q<1.8)return 0;if(P.roll>0){if(y.fr<R.t||!y.fr)TX.push({x:P.x,y:2.3,z:P.z,s:'Вирвався!',t:.8,c:'#8fe0ff',b:1});y.fr=R.t+P.roll+.7;return 0}if((y.fr||0)>R.t&&y.fr<R.t+3||!los(e.x,e.z,P.x,P.z))return 0;const k=v*dt/q,x=P.x+dx*k,z=P.z+dz*k;if(clearAt(x,z,.32)){P.x=x;P.z=z}else if(clearAt(x,P.z,.32))P.x=x;else if(clearAt(P.x,z,.32))P.z=z;return 1}
 /* вітер для картинки: сила g 0..1 */
-const AIX_wind=(e,g,r=11,y=1.7)=>{if(g>.02)AIX.wnd.push({x:e.x,z:e.z,y,g,r})};
+const AIX_wind=(e,g,r=11,y=1.7)=>{if(g>.02)AIX.wnd.push({x:e.x,z:e.z,y,g,r,s:ruwOn(e)?.42:1,p:1})};
 /* малюнок співу за фазою: 1 одна хвиля, 2 подвійна (проходить один перекат НАЗУСТРІЧ, утеча від неї не рятує) */
 const AIX_SNG=[[1,1,1],[1,2,1],[2,1,2]];
-const AIX_wavP=(e,d)=>{(R.wv2=R.wv2||[]).push({x:e.x,z:e.z,r:.8,d,h:0})};
+const AIX_wavP=(e,d)=>{if(ruwOn(e)){ruwPush(e,d);RUH_push(e,-1.9,0,.5);return}(R.wv2=R.wv2||[]).push({x:e.x,z:e.z,r:.8,d,h:0})};
 const AIX_TM={
 bru(e,y,n,dt,d){if(n){if(e.st===1){const c=e.ty?.ch>0;if(!AIX_tmSet(e,y,c?.72:1.02,max(0,d-1.6)/11,0))return;y.la=null}else if(e.st===3)AIX_tmSet(e,y,AIX_tmHeld(y,.92,1.42,3),0);else if(e.st===4)e.t=1.05;else if(e.st===0&&y.p===2)e.frz=max(e.frz||0,e.ty?.ch>0?.25:.95)}
  if(e.st===1){/* за 0,3 с до кидка смугу вибрано: далі не довертає */if(e.t<.30){if(!y.tl){y.tl=1;y.la=e.a;AIX_tel(e)}e.a=y.la}}else if(e.st===2){if(P.roll>0&&d<e.r+.9)dodgeOk(e)}else if(e.st===3){AIX_tmPose(e,y);if(!y.tl&&e.t<AIX_TEL){y.tl=1;AIX_tel(e)}}},
@@ -13771,12 +13772,12 @@ function AIX_vtInit(){const D=AIX_VT,mat_=(u,v,f)=>new T.ShaderMaterial({uniform
   `uniform float t;varying vec3 k;varying float u;${AIX_VTn}void main(){/* пасмо пилу: розмите з країв, рване вздовж, зі світлішою ниткою посередині */float y=k.y*k.y,n=fb(vec2(u*9.+k.z*3.7,k.y*1.6+k.z)-vec2(t*1.5,0.)),a=k.x*((1.-y)*(1.-y)*smoothstep(.25,.75,n)*.55+exp(-y*40.)*.35*n);gl_FragColor=vec4(vec3(.92,.86,.75)*a,a*.5);}`))}}
 /* доки лінія зору жива, доти котиться хвиля: межа для кожного променя, раз на хвилю */
 function AIX_vtLim(w,j){const D=AIX_VT,N=D.N,b=j*N*4;for(let i=0;i<N;i++){const a=D.an[i],c=cos(a),s=sin(a);let l=16;if(!los(w.x,w.z,w.x+c*15,w.z+s*15)){let p=0,q=15;for(let k=0;k<5;k++){const m=(p+q)/2;if(los(w.x,w.z,w.x+c*m,w.z+s*m))p=m;else q=m}l=p}D.L.array.fill(l,b+i*4,b+i*4+4)}D.L.needsUpdate=true}
-function AIX_vtDraw(){const D=AIX_VT,W=R?.wv2||[],A=AIX.wnd,on=AIX.on&&S==='play';if(!D.wl){if(!on||!W.length&&!A.length)return;AIX_vtInit()}D.ut.value=(R?.t||0)%600;D.uh.value.set(P.x,P.z);
+function AIX_vtDraw(){const D=AIX_VT,W=(R?.wv2||[]).filter(w=>!w.k),A=AIX.wnd,on=AIX.on&&S==='play';if(!D.wl){if(!on||!W.length&&!A.length)return;AIX_vtInit()}D.ut.value=(R?.t||0)%600;D.uh.value.set(P.x,P.z);
  D.wl.visible=on&&W.length>0;if(D.wl.visible){for(let j=0;j<D.W;j++)D.uw.value[j].w=0;D.own=(D.own||[]).map(w=>W.includes(w)?w:null);for(const w of W){let j=D.own.indexOf(w);if(j<0){for(j=0;j<D.W&&D.own[j];j++);if(j>=D.W)continue;D.own[j]=w;AIX_vtLim(w,j)}D.uw.value[j].set(w.x,w.z,w.r,min(1,w.r/1.6)*min(1,(15.2-w.r)/4))}}
- D.ws.visible=on&&A.length>0;if(D.ws.visible)for(let j=0;j<D.A;j++){const w=A[j];if(w){D.ua.value[j].set(w.x,w.z,w.g,w.r);D.ub.value[j].set(w.y,0)}else D.ua.value[j].z=0}}
+ D.ws.visible=on&&A.length>0;if(D.ws.visible)for(let j=0;j<D.A;j++){const w=A[j];if(w){D.ua.value[j].set(w.x,w.z,w.g*(w.s||1),w.r);D.ub.value[j].set(w.y,0)}else D.ua.value[j].z=0}}
 {const d0=drawPX;drawPX=function(){d0();AIX_vtDraw()}}
 /* пил, що летить разом із вітром: клуби й крихта від героя та з-під стін */
-{const f0=AIX_impStep;AIX_impStep=function(dt){f0(dt);for(const w of AIX.wnd)RND.look(()=>{const dx=P.x-w.x,dz=P.z-w.z,D=AIX_hy(dx,dz)||1,ha=atan2(dz,dx),Q=dt*w.g*[.25,.4,.7,1,1.2][qT()];for(let q=70*Q;q>0;q--){if(q<1&&Math.random()>q)break;const n=Math.random()<.6,a=n?ha+rnd(-.55,.55):rnd(TAU),r=n?min(w.r,D+rnd(-1.5,2.5)):rnd(1.5,w.r),x=w.x+cos(a)*r,z=w.z+sin(a)*r;if(r<1||solid(x,z))continue;const v=rnd(6,10);if(q&1||Math.random()<.4)phxChip(x,rnd(.05,.4),z,-cos(a)*v,rnd(.8,2.6),-sin(a)*v,rnd(.03,.09),rnd(.02,.05),pick([[.46,.43,.38],[.32,.30,.28]]));else AIX_impSmk(x,rnd(.1,.9),z,-cos(a)*v,rnd(.1,.7),-sin(a)*v,min(.9,r/v),rnd(.8,1.6),[.27,.25,.215])}})}}
+{const f0=AIX_impStep;AIX_impStep=function(dt){f0(dt);for(const w of AIX.wnd)RND.look(()=>{const dx=P.x-w.x,dz=P.z-w.z,D=AIX_hy(dx,dz)||1,ha=atan2(dz,dx),Q=dt*w.g*(w.p||1)*[.25,.4,.7,1,1.2][qT()];for(let q=70*Q;q>0;q--){if(q<1&&Math.random()>q)break;const n=Math.random()<.6,a=n?ha+rnd(-.55,.55):rnd(TAU),r=n?min(w.r,D+rnd(-1.5,2.5)):rnd(1.5,w.r),x=w.x+cos(a)*r,z=w.z+sin(a)*r;if(r<1||solid(x,z))continue;const v=rnd(6,10);if(q&1||Math.random()<.4)phxChip(x,rnd(.05,.4),z,-cos(a)*v,rnd(.8,2.6),-sin(a)*v,rnd(.03,.09),rnd(.02,.05),pick([[.46,.43,.38],[.32,.30,.28]]));else AIX_impSmk(x,rnd(.1,.9),z,-cos(a)*v,rnd(.1,.7),-sin(a)*v,min(.9,r/v),rnd(.8,1.6),[.27,.25,.215])}})}}
 
 /* mod/06/phx.js */
  
@@ -20486,6 +20487,7 @@ const RUH={on:/[?&]ruh=1\b/.test(location.search)?1:/[?&](ruh|ai)=0/.test(locati
    lf 1/с пружина нахилу, bt с перехід між рухами, sd с крок переступання, hd наскільки голова веде, cz просідання при гальмуванні */
 const RUD={tw:5,ta:30,ac:14,dc:18,yw:9,lg:.030,lf:11,bt:.20,sd:.26,hd:1,cz:.010,ah:.07};
 const ruFor=e=>RUH.vsi||RUH.pr[e.k]===1&&!e.dc/* лікар зі вступу грає прийняту сцену */||!!e.half||e.rsT>0;
+ Object.assign(RUH.pr,{spt:1,shy:1,mim:1,mil:1,dop:1});
 const RUK={inf:{},spt:{tw:3.4,ta:16,ac:7,dc:9,yw:6,lg:.034,lf:7,bt:.26,sd:.34},scr:{tw:4.4,ta:26,lg:.026},hnd:{tw:5.6,ta:34,ac:22,dc:20,yw:10,lg:.020,lr:.034,lf:13,bt:.14,sd:.16,ah:.10},ara:{tw:5.5,ta:40,ac:26,dc:28,yw:12,lg:.010,lf:14,bt:.12,sd:.13,ah:.16,hd:0},mim:{tw:5.5,ta:40,ac:26,dc:28,yw:12,lg:.010,lf:14,bt:.12,sd:.13,ah:.16,hd:0},
  bru:{tw:2.3,ta:8,ac:5,dc:7,yw:4.5,lg:.046,lf:5.5,bt:.32,sd:.42,hd:.9,cz:.020,ah:.10},tar:{tw:2.4,ta:9,ac:5.5,dc:7,yw:4.5,lg:.044,lf:5,bt:.34,sd:.42,cz:.018},kdl:{tw:2.7,ta:11,ac:6,dc:8,yw:5,lg:.038,lf:6,bt:.28,sd:.38,cz:.014},blz:{tw:3,ta:14,ac:8,dc:10,yw:6,lg:.028,lf:7,bt:.24,sd:.30},
  krv:{tw:3.8,ta:20,ac:10,dc:12,yw:7,lg:.028,lf:8,bt:.24,sd:.32},shy:{tw:4.6,ta:26,ac:14,lf:9},hor:{tw:1.5,ta:5,ac:3.5,dc:5,yw:3.4,lg:.050,lf:4.2,bt:.40,sd:.55,hd:.8,cz:.022,ah:.10},mat:{tw:1.35,ta:4,ac:4,dc:5,yw:3.4,lg:.030,lf:4.2,bt:.38,sd:.50,hd:1,cz:.022,ah:.12},
@@ -20609,7 +20611,7 @@ function ruPose(e,m){const s=e.ru,t0=RUH.pf?performance.now():0;if(!s||s.fr===RU
    const wx=e.x+(X*co+Z*sn)*S,wz=e.z+(-X*sn+Z*co)*S,wa=(C.lo?s.yw+warp*.6:e.a)+zarYo(e,l);const on=CD.on[l*F+min(F-1,f)]&&Y<CD.mn[l]+.11*K.leg;
    if(!s.ok||g.nw){g.nw=0;g.on=0;g.sw=1;g.wx=wx;g.wz=wz;g.wa=wa;g.ox=g.oz=g.oa=0}
    if(g.sw<1){/* вимушений крок: стопа відривається, летить дугою й стає на нове місце */g.sw=min(1,g.sw+dt/g.sT);const u=ruS(g.sw);g.wx=g.fx+(wx-g.fx)*u;g.wz=g.fz+(wz-g.fz)*u;g.wa=g.fa+wrap(wa-g.fa)*u;g.y=sin(g.sw*PI)*R_.ah*K.leg*1.05;if(g.sw>=1){g.on=1;g.y=0;g.x=g.wx;g.z=g.wz;g.a=g.wa;g.ox=g.wx-wx;g.oz=g.wz-wz;g.oa=0}}
-   else if(on){if(g.on&&V_&&e.rv&&e.rv.sk>.15){/* гальмує ковзом */const k=dt*.55*e.rv.sk;g.x+=s.vx*k;g.z+=s.vz*k}if(!g.on){g.on=1;g.x=wx+g.ox;g.z=wz+g.oz;g.a=wa+g.oa}g.y*=Math.exp(-dt*20);g.wx=g.x;g.wz=g.z;g.wa=g.a;g.ox=g.x-wx;g.oz=g.z-wz;g.oa=wrap(g.a-wa);const er=hypot(g.ox,g.oz)/(S*K.leg)+abs(g.oa)*.22,lm=C.lo&&mw>.4?.17+.45*min(1,ks):act?.24:.13;if(er>lm&&er-lm>we&&(busy<0||busy===L.g)){we=er-lm;wl=l}}
+   else if(on){if(g.on&&V_&&e.rv&&e.rv.sk>.15){/* гальмує ковзом */const k=dt*.55*e.rv.sk;g.x+=s.vx*k;g.z+=s.vz*k}if(!g.on){g.on=1;g.x=wx+g.ox;g.z=wz+g.oz;g.a=wa+g.oa}g.y*=Math.exp(-dt*20);g.wx=g.x;g.wz=g.z;g.wa=g.a;g.ox=g.x-wx;g.oz=g.z-wz;g.oa=wrap(g.a-wa);const er=hypot(g.ox,g.oz)/(S*K.leg)+abs(g.oa)*.22,lm=C.lo&&mw>.4?.17+.45*min(1,ks):act&&!(e.rv&&e.rv.ns)?.24:.13;if(er>lm&&er-lm>we&&(busy<0||busy===L.g)){we=er-lm;wl=l}}
    else{/* вільна стопа: відхилення сходить плавно */g.on=0;const k=Math.exp(-dt*(nL>2?16:10));g.ox*=k;g.oz*=k;g.oa*=k;const X0=g.wx,Z0=g.wz;g.wx=wx+g.ox;g.wz=wz+g.oz;/* швидка стопа не човгає: що швидше летить, то вище над підлогою */const v=dt>0?hypot(g.wx-X0,g.wz-Z0)/dt:0,cl=(C.lo||V_&&!C.free)&&v>.8&&!(zd_>.3)?max(0,CD.mn[l]+(C.lo?min(.055,(v-.8)*.022):min(.10,(v-.5)*.05))*K.leg-Y):0;g.y+=(cl-g.y)*(1-Math.exp(-dt*(cl>g.y?30:16)));g.wa=wa+g.oa}
    g.Y=Y}
   if(wl>=0)for(let l=0;l<nL;l++){const g=s.f[l];if((nL<=2?l===wl:K.L[l].g===K.L[wl].g)&&g.on&&g.sw>=1){const er=hypot(g.ox,g.oz)/(S*K.leg)+abs(g.oa)*.22;if(l!==wl&&er<.06)continue;g.sw=0;g.on=0;g.sT=R_.sd*(mw>.4||act?.7:1)*clamp(.75+er*.5,.75,1.1);g.fx=g.x;g.fz=g.z;g.fa=g.a}}}
@@ -20659,7 +20661,9 @@ function ruAct(A,dt,s){const u=A.ruh||(A.ruh={ry:s.ry,L:0,Lv:0,p:0,pv:0,r:0,rv:0
  s.pl=u.L*(1-.55*go);s.tl=4;s.pst=.27-.11*min(1,abs(u.L));s.lean=(s.lean||0)+u.p+br;s.rol=(s.rol||0)+u.r;
  /* солдати: стопа в опорі стоїть на справжньому місці, а не за задуманою швидкістю */if(e&&e!==P&&s.dx===undefined&&u.X!==undefined){const X=e.x-u.X,Z=e.z-u.Z;if(abs(X)+abs(Z)<1.2){s.dx=X*c-Z*n;s.dz=X*n+Z*c}}if(e){u.X=e.x;u.Z=e.z}return s}
 const ruNear=p=>{let b=null,d=1e9;for(const e of E){if(e.dead||e.ally)continue;const q=(e.x-p.x)**2+(e.z-p.z)**2;if(q<d){d=q;b=e}}return b};
-{const C=Actor.prototype,f=C.update;C.update=function(dt,s){if((RUH.vsi||RUH.on&&this!==AP&&this.ruE&&ruFor(this.ruE))&&s.ry!==undefined&&!s.std&&!s.free&&!s.rest&&!(s.act&&s.act.w>.5)&&S!=='menu'){this.ruE=this===AP?P:this.ruE;s=ruAct(this,dt,s)}else if(this.ruh)this.ruh=null;return f.call(this,dt,s)}}
+/* герой для гравців (етап 1 прийнято 02.01.2027 01:31): не в новому тілі 031 (?h31=1), не в поставлених сценах (вступ) і не від першої особи */
+const ruHer=()=>!H31.on&&!R?.sc&&!FP.full;
+{const C=Actor.prototype,f=C.update;C.update=function(dt,s){if((RUH.vsi||RUH.on&&(this===AP?ruHer():this.ruE&&ruFor(this.ruE)))&&s.ry!==undefined&&!s.std&&!s.free&&!s.rest&&!(s.act&&s.act.w>.5)&&S!=='menu'){this.ruE=this===AP?P:this.ruE;s=ruAct(this,dt,s)}else if(this.ruh)this.ruh=null;return f.call(this,dt,s)}}
 
 /* mod/18/4vazhki.js */
 /* ================= ВАЖКІ ІСТОТИ (18, етап 2): ГРОМИЛО Й МАТРІАРХ =================
@@ -20984,7 +20988,7 @@ function ruzDraw(dt){for(const b of RUZ.B){if(b.end||!b.K)continue;b.t+=dt;RUH.h
 /* ---------- Кравець: коліна з запису feed, руки шиють, тоді тягнуть ---------- */
 const ruzMq=new Float32Array(69*4),ruzMp=[0,0,0];
 /* підмішує запис у позу кадру; повертає, чи треба потім відновити */
-function ruzMix(e,s,K,dt){const v=e.rv,k=v&&ruvOn()?v.k:'';if(e.k!=='krv')return 0;const to=k==='kneel'||k==='sew'?1:0;s.mx_=s.ok?(s.mx_||0)+(to-(s.mx_||0))*(1-Math.exp(-dt*(to?8:5))):0;const w=ruvE(s.mx_);if(w<.004)return 0;const K2=MB.inf&&MB.inf.clips&&ruSk(MB.inf);if(!K2||K2.n!==K.n||!K2.clips.feed)return 0;ruzMq.set(s.q);for(let u=0;u<3;u++)ruzMp[u]=s.p[u];ruSmp(K2,K2.clips.feed,.05+(v?v.t:0)*.16);const r=K.leg/K2.leg;for(let i=0;i<K.n;i++)qlerp(s.q,i*4,s.q,i*4,ruTq,i*4,w);for(let u=0;u<3;u++)s.p[u]+=(ruTp[u]*r-s.p[u])*w;return 1}
+function ruzMix(e,s,K,dt){const v=e.rv,k=v&&ruvOn()?v.k:'';if(e.k!=='krv')return e.k==='scr'?ruwMix(e,s,K,dt):0;const to=k==='kneel'||k==='sew'?1:0;s.mx_=s.ok?(s.mx_||0)+(to-(s.mx_||0))*(1-Math.exp(-dt*(to?8:5))):0;const w=ruvE(s.mx_);if(w<.004)return 0;const K2=MB.inf&&MB.inf.clips&&ruSk(MB.inf);if(!K2||K2.n!==K.n||!K2.clips.feed)return 0;ruzMq.set(s.q);for(let u=0;u<3;u++)ruzMp[u]=s.p[u];ruSmp(K2,K2.clips.feed,.05+(v?v.t:0)*.16);const r=K.leg/K2.leg;for(let i=0;i<K.n;i++)qlerp(s.q,i*4,s.q,i*4,ruTq,i*4,w);for(let u=0;u<3;u++)s.p[u]+=(ruTp[u]*r-s.p[u])*w;return 1}
 const ruzUn=s=>{s.q.set(ruzMq.subarray(0,s.q.length));for(let u=0;u<3;u++)s.p[u]=ruzMp[u]};
 ruvP.krv=(e,s,K,v,o,t,k)=>{const b=sin(R.t*1.9+e.id);o[2]+=.05+.02*b;o[4]-=.01*b;if(!v)return 9;
  if(k==='kneel'||k==='sew'){o[2]+=.10;o[3]+=.10*sin(t*8.5);o[4]+=.10;o[5]+=.16*sin(t*1.7+1);return 9}
@@ -21151,6 +21155,143 @@ function zarBody(K,r){const k=(r-RUH.B0)*RUH.W*4,F={n:K.n,PI:K.PI,J:K.J,D:RUH.T.
  if(o.boom)for(let i=0;i<17;i++)w[i]=.75+.5*zarH(e,80+i);else if(hd){w[6]=1.5;w[5]=.8;w[3]=w[4]=.35}else if(lg){const k=g?10:7;w[k]=1.2;w[k+1]=1.1;w[g]=.3;lk[k]=lk[k+1]=lk[k+2]=0}else{w[3+g]=1.25;w[4-g]=.45;w[5]=.8;w[6]=.4;w[2]=.5;lk[13+g*2]=lk[14+g*2]=.2}
  /* кожен здається по-своєму: чия нога першою, скільки ще тримають м'язи */const m=ZAR.m(e),b=zarB(e,m)?10:7;if(lk[b]===undefined)lk[b]=lk[b+1]=1-.8*zarH(e,72);
  const row=zdNew(c,K,d,S,V,{w,lk,d:[q[0]*F,o.boom?.6:0,q[1]*F],up:o.boom?2.1:0,mu:o.boom?.1:hd?.22+.3*h:.55+.45*h,T:o.boom?.2:hd?.22+.25*h:.45+.55*zarH(e,73)});if(row){c.fz=RUH.B0+row;c.p0=undefined;c.vx=c.vz=0}return r}}
+
+/* mod/18/8khor.js */
+/* ================= ХОР, СОЛІСТКИ Й ЗВУКОВІ ХВИЛІ (18, етап 5) =================
+   Крик має причину: груди набирають повітря, тіло стискається, усе на мить завмирає, і лише тоді б'є звук. Тіло відкидає назад, далі воно віддихується.
+   Хор б'є спрямовано: сектор перед ним, кілька гребенів тиску один за одним. Зайшов за спину, не дістане. Солістка втягує все довкола, і повітря вибухає на всі боки: спершу різко, далі повільніше.
+   Три Солістки мають різні записані рухи, ритм і хвилю. Основи записані (yell, roar тих самих 53 кісток), поверх них лише дихання, вага й віддача.
+   Хвиля з полем k: рух і шкода тут (ruwStep), однакові на всіх рівнях якості; вигляд у ruwDraw. Хвиля без k малюється й б'є по-старому. Діє з ?ruh=1 і новим ШІ. Числа: docs/RUH.md */
+const RUW={/* півкут удару Хору, рад; найшвидший і звичайний хід фронту, м/с */c:1.15,V:6.4,
+/* дихання Хору: стискання перед криком, зрив, крик, відновлення (с) */hC:.24,hB:.07,hH:.55,hE:.55,
+/* Солістки. T вдих, p завмирання, n хвиль, V хід фронту, b додаток на старті, g тяга, H крик; m,c чий запис; a частки запису: вдих до, зрив до, крик до. h висота пилу, d глибина, q густина, o колір, f дрібність дрижання */
+S:[{T:1.25,p:.20,n:1,V:6.4,b:5,g:2.2,H:.62,m:'scr',c:'yell',a:[.56,.67,.84],h:1,d:2.4,q:1,o:[.47,.44,.39],f:7},
+ {T:1.05,p:.16,n:2,V:6.9,b:6,g:1.7,H:.50,m:'hor',c:'roar',a:[.10,.42,.82],h:.8,d:1.6,q:.75,o:[.52,.50,.47],f:11},
+ {T:1.60,p:.26,n:1,V:5.5,b:4,g:2.8,H:.80,m:'bru',c:'roar',a:[.26,.45,.82],h:1.25,d:3.4,q:1.3,o:[.38,.34,.29],f:4.5}],
+W:5,A:72,K:7,N:112,w:null};
+const ruwOn=e=>ruvOn()&&ruFor(e),ruwV=w=>w.V+w.b*Math.exp(-(w.r-.8)/1.1);
+/* за скільки фронт дійде на d метрів */
+function ruwT(c,d){let r=.8,t=0;while(r<d&&t<4){r+=(c.V+c.b*Math.exp(-(r-.8)/1.1))/60;t+=1/60}return t}
+/* ---------- народження хвилі ---------- */
+function ruwPush(e,d,C,second){const h=e.k==='hor',w={x:e.x,z:e.z,r:.8,d,h:0,k:h?1:2,a:e.a,V:h?RUW.V:C.V,b:h?0:C.b,c:h?cos(RUW.c):-2,C:h?null:C,s2:second?1:0,lim:new Float32Array(RUW.A),S:null};
+ for(let i=0;i<RUW.A;i++){const a=i/RUW.A*TAU,c=cos(a),s=sin(a);let l=18;if(!los(w.x,w.z,w.x+c*16,w.z+s*16)){let p=0,q=16;for(let k=0;k<6;k++){const m=(p+q)/2;if(los(w.x,w.z,w.x+c*m,w.z+s*m))p=m;else q=m}l=p}w.lim[i]=l}
+ (R.wv2=R.wv2||[]).push(w);AU.vox(e,'ro');shk=max(shk,.30*AIX_impNear(e.x,e.z,11));ruwGust(w);return w}
+/* чи дістає хвиля цей бік: 1 у секторі, 0 поза ним */
+const ruwIn=(w,dx,dz)=>w.k===2||(dx*sin(w.a)+dz*cos(w.a))/(hypot(dx,dz)||1)>=w.c;
+/* ---------- рух, шкода й відгук світу ---------- */
+function ruwStep(w,dt){const r0=w.r;w.r+=ruwV(w)*dt;const dx=P.x-w.x,dz=P.z-w.z,q=hypot(dx,dz)||1,F=clamp((17-w.r)/8,0,1),hit=a=>a>r0&&a<=w.r;
+ if(!w.h&&w.r<15.4&&w.r+.42>q&&r0-.42<q&&ruwIn(w,dx,dz)&&los(w.x,w.z,P.x,P.z)){w.h=1;if(P.roll>0||P.act?.k==='roll')dodgeOk(null);else{hitP(w.d,null,w.x,w.z,{ex:1});P.web=max(P.web,.6)}}
+ /* камеру штовхає один раз, за ходом фронту, слабше здалеку */if(hit(q)&&ruwIn(w,dx,dz)&&los(w.x,w.z,P.x,P.z)){const k=.30*F*(SAVE.opt.clm?.25:1);camX+=dx/q*k;camZ+=dz/q*k;shk=max(shk,.30*F)}
+ /* кого фронт минає, того хитає */for(const e of E){if(e.dead||!e.ru)continue;const X=e.x-w.x,Z=e.z-w.z,l=hypot(X,Z);if(l<1.2||!hit(l)||!ruwIn(w,X,Z)||!los(w.x,w.z,e.x,e.z))continue;const s=sin(e.a),c=cos(e.a),k=1.7*F/(EN[e.k].r>.7?2.2:1);RUH_push(e,(X*s+Z*c)/l*k,-(X*c-Z*s)/l*k,.25*F)}
+ /* речі зсуваються по черзі, коли фронт до них доходить */if(PHX.on&&w.r<11){let n=0;for(const o of G.prop){const X=o.x-w.x,Z=o.z-w.z,l=hypot(X,Z);if(!hit(l)||!ruwIn(w,X,Z)||!phxMvOk(o)||!los(w.x,w.z,o.x,o.z))continue;if(!w.S){w.S=1;phxSync()}(ruwO[n++]=o);if(n>4)break}for(let i=0;i<n;i++){phxMvBlast(ruwO[i],w.x,w.z,.5+w.r*.16,.20*F*(w.C?w.C.h:1));ruwO[i]=null}}
+ RND.look(()=>ruwLook(w,dt,r0,F));return true}
+const ruwO=[];
+/* ---------- вдих: тягне пил, крихту й папір ---------- */
+/* вітер для картинки: струмені ледь помітні, частинок більше */
+const ruwWind=(e,g,r,y,p=1.7)=>{if(g>.02)AIX.wnd.push({x:e.x,z:e.z,y,g,r,s:.42,p})};
+{const f=AIX_TM.scr;AIX_TM.scr=function(e,y,n,dt,d){if(!ruwOn(e))return f(e,y,n,dt,d);const C=ruwC(e),b=e.boss;if(n&&e.st===1){y.T=e.t;if(b&&e.ty&&!AIX_tmSet(e,y,C.T,ruwT(C,d),0))return}if(e.st!==1)return;
+ const g=e.t<C.p?0:ruvE((1-e.t/(y.T||C.T))*1.5+.12);ruwWind(e,g*(b?1:.55),b?9.5:6,1.55);if(b&&g>0)AIX_drag(e,y,C.g*g,dt,9);if(b&&!y.tl&&e.t<AIX_TEL){y.tl=1;AIX_tel(e)}}}
+/* котра це Солістка: одна в бою має власний голос, кожна наступна інший */
+function ruwC(e){if(e.vo===undefined){e.vo=0;if(e.boss){let n=0;const u=[0,0,0];for(const q of E)if(q!==e&&q.k==='scr'&&q.boss&&!q.dead&&q.vo!==undefined)u[q.vo]++;for(let i=1;i<3;i++)if(u[i]<u[n])n=i;e.vo=n}}return RUW.S[e.vo]}
+/* ---------- Солістка: час ---------- */
+ruvM.scr=(e,v,n,dt,d)=>{const C=ruwC(e),A=C.a;/* лють від чужого крику лише для орди (aityp.js): поки Солістка кричить чи віддихується, той рядок не виконується, тож і тут */if(e.boss)e.fren=0;
+ if(e.st===1){if(n||v.k!=='in'){ruvGo(e,v,'in');v.T=max(.3,e.t);setA(e,'yell',1,1);v.bl=0}v.u=clamp(1-(e.t-C.p)/max(.1,v.T-C.p),0,1);v.q=e.t<C.p?1:0;v.at=A[0]*ruvE(v.u);if(e.boss&&!v.bl&&v.u>.45){v.bl=1;AIX_blowIn(e,7.5)}if(e.boss&&!v.q)ruwPaper(e,v.u,dt)}
+ else if(v.k==='in'){if(n&&e.t>8){/* крик вирвався */ruvGo(e,v,'out');ruvBr(e,v);v.h=e.boss?C.n>1||e.vo===0&&(v.db=!v.db)===false&&ruwSolo(e)?2:1:0;v.E=.10+C.H+(v.h>1?.22:0);v.w=.05;if(e.boss){e.ty&&(e.ty.w1=0);e.t=rnd(4.5,6.5)-1}e.frz=max(e.frz||0,v.E+.35);RUH_push(e,-1.5,0,.5)}else ruvGo(e,v,'')}
+ if(v.k==='out'){/* власний крик її не розпалює й не підсвічує: так само й без цього файлу (aityp.js), та поки вона стоїть, той рядок не виконується */e.fren=0;const t=v.t;if(v.h>0&&(v.w-=dt)<=0){v.w=.22;v.h--;ruwPush(e,e.dm*.9,C,v.f2);v.f2=v.h>0;if(!v.f2){v.r2=t;if(t>.15)RUH_push(e,-1.3,0,.4)}}
+  v.at=t<.10?A[0]+(A[1]-A[0])*ruvE(t/.10):t<v.E?A[1]+(A[2]-A[1])*(t-.10)/(v.E-.10):A[2]+(1-A[2])*ruvE((t-v.E)/.5);if(t>v.E+.5){ruvGo(e,v,'');setA(e,'idle')}}
+ else if(!e.st&&v.k)ruvGo(e,v,'');
+ v.ns=v.k?1:0;if(v.k&&e.an==='yell')e.at=C.m==='scr'?v.at:min(.5,v.at)};
+const ruwSolo=e=>{for(const q of E)if(q!==e&&q.k==='scr'&&q.boss&&!q.dead)return false;return true};
+/* чужий запис на її скелеті: ті самі 53 кістки */
+function ruwMix(e,s,K,dt){const v=e.rv,C=e.vo===undefined?RUW.S[0]:RUW.S[e.vo],to=v&&v.k&&ruvOn()&&C.m!=='scr'?1:0;s.mx_=s.ok?(s.mx_||0)+(to-(s.mx_||0))*(1-Math.exp(-dt*(to?7:5))):0;const w=ruvE(s.mx_);if(w<.004)return 0;const B=MB[C.m],K2=B&&B.clips&&ruSk(B);if(!K2||K2.n!==K.n||!K2.clips[C.c])return 0;ruzMq.set(s.q);for(let u=0;u<3;u++)ruzMp[u]=s.p[u];ruSmp(K2,K2.clips[C.c],min(.999,v&&v.at||0));const r=K.leg/K2.leg;for(let i=0;i<K.n;i++)qlerp(s.q,i*4,s.q,i*4,ruTq,i*4,w);for(let u=0;u<3;u++)s.p[u]+=(ruTp[u]*r-s.p[u])*w;return 1}
+/* ---------- Солістка: тіло ---------- */
+ruvP.scr=(e,s,K,v,o,t,k)=>{const b=sin(R.t*1.7+e.id);o[18]=.012*b;o[2]-=.012*b;if(!v)return 10;const vo=e.vo||0,h=vo===2?1.35:vo===1?.8:1;
+ if(k==='in'){const u=ruvE(v.u),q=v.q,j=vo===1?sin(t*31)*.03*u:sin(t*17)*.010*u;/* груди ширшають, голова йде назад; на завмиранні стискається */o[18]=(.13*u+.03*q)*h;o[2]+=(-.20*u+.16*q)*h+j;o[4]+=-.34*u+.20*q+j;o[3]+=j*2;o[5]+=vo===1?sin(t*9)*.16*u:0;o[0]-=(vo===2?.14:.03)*u+.05*q;o[1]-=.06*u*h;o[10]=vo===2?.14*u:0;return q?26:11}
+ if(k==='out'){const a=ruvE(t/.08),z=1-ruvE((t-v.E)/.45),r2=v.r2>.15?Math.exp(-abs(t-v.r2-.05)*12):0,tr=sin(t*52)*.013*z;/* кидає голову до героя, далі тримає крик на останньому повітрі */const f=clamp((t-.1)/v.E,0,1);o[18]=(.10*(1-a)-.09*a*f)*z;o[2]+=(.10*a+.14*f*z+.12*r2)*z+tr-.02*(1-z);o[4]+=-.26*a*z+tr*1.6-.1*r2;o[0]-=(vo===2?.12:.04)*z+.03*f*z;o[1]+=.05*a*z;o[10]=vo===2?.14*z:0;return 34}
+ const br=v.br||0;o[18]+=.05*br*sin(t*5+e.id);o[2]+=.08*br;return 10};
+RUVS.scr=[[3,1],[2,.75],[1,.3]];RUVS.hor=[[3,.75],[2,1],[1,.7]];
+RUVL.hor=[[4,10],[5,8],[9,9],[10,7],[32,9],[33,7]];
+/* ---------- волосся й спідниця: потік повітря та власний рух тіла. Вектор іде у вільні клітинки рядка пози ---------- */
+ruvZ.scr=(e,s,K)=>{const v=e.rv,k=v&&ruvOn()?v.k:'',dt=RUH.dt,H=s.wh||(s.wh=new Float32Array(3));if(!s.ok)H.fill(0);const c=cos(e.a),n=sin(e.a),X=s.vx*c-s.vz*n,Z=s.vx*n+s.vz*c;let x=-X*.10,y=min(.12,hypot(X,Z)*.03),z=-Z*.10,r=7;
+ if(k==='in'){/* на завмиранні пасма висять у повітрі */const u=ruvE(v.u*1.3),q=R.t*7;x+=sin(q)*.07*u;y+=.50*u+.08*sin(q*1.3)*u;z+=.66*u+.07*sin(q*.8+1)*u;r=5}
+ else if(k==='out'){const u=Math.exp(-max(0,v.t-.25)*2.2),q=R.t*15;x+=sin(q)*.10*u;y+=(.42+.10*sin(q*1.2))*u;z+=(-.72+.10*sin(q*.9))*u;r=v.t<.2?22:9}
+ /* кого минає чужа хвиля */const a=1-Math.exp(-dt*r);H[0]+=(clamp(x-s.ax*c*.012+s.az*n*.012,-.5,.5)-H[0])*a;H[1]+=(y-H[1])*a;H[2]+=(clamp(z,-.8,.6)-H[2])*a;const d=RUH.T.image.data,i=(s.sw*RUH.W+200)*4;d[i]=H[0];d[i+1]=H[1];d[i+2]=H[2];d[i+3]=(R.t+e.id*1.7)%600};
+{const f=loadMob;loadMob=function(m,...a){const me=typeof MOB!=='undefined'&&m===MOB.scr,r=f(m,...a);if(me&&RUH.on)for(const q of r.mt){const g=q.onBeforeCompile,h=q.customProgramCacheKey;q.onBeforeCompile=s=>{g(s);s.vertexShader=s.vertexShader.replace('void main() {',`vec3 ruwHr(vec3 p,vec2 u,vec3 t){int y=int(aAnim.x+.5);if(y<8192)return t;/* пасма: окремі смужки сітки з власним клаптиком текстури; спідниця: усе між талією й колінами, що далі від осі ноги */float h=step(.87,u.x)*step(u.x,.95)*step(u.y,.25),w=h*clamp((1.97-p.y)/.95,0.,1.);float l=length(vec2(abs(p.x)-.115,p.z));w=max(w*w*.95+w*.05,(1.-h)*step(p.y,1.02)*step(.52,p.y)*step(abs(p.x),.34)*smoothstep(.085,.13,l)*(1.02-p.y)*.55);if(w<.002)return t;vec4 f=texelFetch(uRL,ivec2(200,y-8192),0);float s=fract(p.x*37.7+p.z*53.1);vec3 v=f.xyz*(.7+.6*s);float e=length(v);v.x+=sin(f.w*(9.+5.*s)+s*30.+p.y*7.)*e*.16;v.z+=sin(f.w*(8.+4.*s)+s*17.+p.y*6.)*e*.12;return t+v*w;}
+void main() {`).replace('#include <common>','#include <common>\n').replace(/(vec3 transformed=\(skM\(\)\*vec4\(position[^;]*;|vec3 transformed=\(SK\*vec4\(pos0,1\.\)\)\.xyz;)/,'$1transformed=ruwHr(position,uv,transformed);');if(!s.vertexShader.includes('transformed=ruwHr')||!/uniform sampler2D uRL/.test(s.vertexShader))console.error('ruwHr: немає місця в шейдері')};q.customProgramCacheKey=()=>h()+'W'}return r}}
+/* ---------- Хор: час ---------- */
+ruvM.hor=(e,v,n,dt,d)=>{const y=AIX_tmW.get(e);v.ns=e.st===2||e.st===3?1:0;
+ if(e.st===2&&y&&y.q){if(n){ruvGo(e,v,'spiv');v.lr=9}/* час до наступної хвилі й від попередньої */const q=y.q[0];v.l=q?q[0]-y.sT:9;v.lr+=dt;const B=RUW.hB;if(v.l<B&&v.lr>.3)v.lr=-v.l;if(e.an!=='roar')setA(e,'roar',1,1);
+  e.at=ruwHa(v)}
+ else if(e.st===3){if(n){ruvGo(e,v,'vdykh');setA(e,'roar',1,1);v.g=0}const g=AIX_gust(e.t);v.g+=(g-v.g)*(1-Math.exp(-dt*9));e.at=.05+.03*v.g;ruwPaper(e,v.g,dt)}
+ else if(e.st===1){if(n){if(!(e.t>0))return;ruvGo(e,v,'slam');v.T=e.t;if(e.an!=='slam')setA(e,'slam',1,1)}const a=v.T-e.t,b=v.T-.30;e.at=e.t>.30?.49*ruvE(min(1,a/(b*.92))):.49+.12*(1-max(0,e.t)/.30);v.u=clamp(a/b,0,1);v.q=clamp(1-max(0,e.t)/.30,0,1)}
+ else if(n&&v.k==='slam'&&e.t>.9){ruvGo(e,v,'slamr');ruvBr(e,v);e.frz=max(e.frz||0,.95);e.t-=.5}
+ else if(n&&v.k==='spiv'){ruvGo(e,v,'kin');ruvBr(e,v);v.a0=e.at}
+ if(v.k==='slamr'){if(e.an==='slam')e.at=v.t<.34?.61+.16*v.t/.34:.77+.23*min(1,(v.t-.34)/.66);if(v.t>1)ruvGo(e,v,'')}
+ else if(v.k==='kin'){if(e.an==='roar')e.at=v.a0+(1-v.a0)*ruvE(v.t/.6);if(v.t>.62){ruvGo(e,v,'');if(e.an==='roar')setA(e,'idle')}}
+ else if(!e.st&&v.k&&v.k!=='slamr')ruvGo(e,v,'')};
+/* частка запису roar: 0,05 стоїть, 0,27 зігнувся, 0,42 розкрився, 0,82 ще співає, 1 опустив руки */
+function ruwHa(v){const s=v.lr,l=v.l,T_=RUW.hH+(v.l<.25?.2:0);if(s<RUW.hB+.06)return .27+.15*ruvE(s/(RUW.hB+.06));if(l<RUW.hC)return .05+.22*ruvE(1-(l-RUW.hB)/(RUW.hC-RUW.hB));if(s<T_)return .42+.38*(s-.13)/(T_-.13);if(s<T_+RUW.hE)return .80+.20*ruvE((s-T_)/RUW.hE);return .05*ruvE((s-T_-RUW.hE)/.2)}
+/* ---------- Хор: тіло ---------- */
+ruvP.hor=(e,s,K,v,o,t,k)=>{const br=v?v.br:0;s.Vc=(s.Vc||e.id)+(s.dt0||0)*(1.3+1.8*br);const b=sin(s.Vc);o[18]=.018*b+.03*br*b;o[2]-=.02*b;o[4]+=.02*b;o[0]-=.006*(1+b)*(1+2*br);if(!v)return 9;
+ if(k==='spiv'||k==='kin'){const r=k==='kin'?9+t:v.lr,l=k==='kin'?9:v.l,i=k==='kin'?0:ruvE(1-(l-RUW.hC)/.75)*(r>.5?1:0),q=ruvE(1-(l-RUW.hB)/(RUW.hC-RUW.hB))*(l<RUW.hC?1:0),x=r>=0?ruvE(r/.10)*(1-ruvE((r-RUW.hH)/.5)):0,f=clamp(r/RUW.hH,0,1),tr=sin(t*47)*.012*x;
+  /* вдих: груди ширшають, плечі й голова назад, вага на п'яти; стиск: голова вниз, коліна м'які; крик: усе вперед, груди здуваються */
+  const g=i*(1-q);o[18]+=.15*g+.17*q*(1-x)+(.06-.13*f)*x;o[2]+=-.26*g+.20*q*(1-x)+(.06+.12*f)*x+tr;o[4]+=-.30*g+.16*q*(1-x)-.26*x+tr*1.5;o[1]+=-.10*g-.05*q*(1-x)+.10*x;o[0]+=.02*g-.15*q*(1-x)-.07*x;return x>.02&&r<.14?36:q>0?24:9}
+ if(k==='vdykh'){const g=v.g,w=sin(t*19)*.012*g;o[18]+=.05+.13*g;o[2]+=-.14-.17*g+w;o[4]+=-.12-.20*g+w;o[1]-=.05+.07*g;o[0]-=.03*g;o[3]+=.05*sin(t*2.3)*g;return 9}
+ if(k==='slam'){const u=ruvE(v.u),q=v.q,z=ruvE((q-.35)/.65);o[18]+=.10*u*(1-q)-.05*z;o[0]+=.02*u*(1-q)-.17*z;o[1]+=-.05*u*(1-q)+.10*z;o[2]+=-.12*u*(1-q)+.50*z;o[4]+=.1*z;o[9]=ruvE((q-.5)/.5);return 45}
+ if(k==='slamr'){const c=1-ruvE((t-.30)/.45),h=t<.1?sin(t/.1*PI)*.03:0;o[0]+=-.17*c-h;o[1]+=.10*c;o[2]+=.50*c+h;o[4]+=.1*c;o[9]=1-ruvE((t-.24)/.22);return 45}
+ if(e.once&&/^atk/.test(e.an)){const u=e.at,p=ruvE(u/.3)*(1-ruvE((u-.34)/.12)),h=ruvE((u-.36)/.12)*(1-ruvE((u-.6)/.35));o[3]+=-.26*p+.30*h;o[2]+=-.10*p+.24*h;o[0]-=.06*p+.09*h;o[1]+=-.06*p+.12*h;return 11}return 8};
+/* ================= ПАПІР І ДРІБ'ЯЗОК =================
+   Аркуші здіймаються з підлоги, летять до того, хто вдихає, на мить зависають, а крик розкидає їх геть. Далі лежать і не рахуються */
+const RUWP={L:[],N:44,g:null,m:null};
+function ruwPaper(e,g,dt){const n=[10,16,24,36,44][qT()];if(RUWP.g!==G){RUWP.g=G;RUWP.L.length=0}RND.look(()=>{if(RUWP.L.length>=n||Math.random()>dt*16*(.3+g))return;for(let k=0;k<5;k++){const a=rnd(TAU),d=rnd(2.2,7),x=e.x+cos(a)*d,z=e.z+sin(a)*d;if(solid(x,z)||!los(e.x,e.z,x,z))continue;RUWP.L.push({x,y:.02,z,vx:0,vy:0,vz:0,a:rnd(TAU),p:0,r:0,wa:0,wp:0,wr:0,s:rnd(.10,.19),k:rnd(1.2,1.5),c:rnd(.16,.42),t:0,T:rnd(14,22),st:0,o:e});break}})}
+function ruwPStep(dt){const B=RUWP;if(B.g!==G){B.L.length=0;B.g=G}if(!B.L.length||!(dt>0))return;let j=0;for(const q of B.L){q.t+=dt;if(q.t>q.T)continue;B.L[j++]=q;
+  for(const w of AIX.wnd){const dx=w.x-q.x,dz=w.z-q.z,l=hypot(dx,dz);if(l>w.r||l<.5)continue;const f=w.g*(1-l/w.r*.6)*(q.y<.06?.7:1),u=7*f;q.st=0;q.vx+=(dx/l*u-dz/l*1.6*f-q.vx)*dt*3.2;q.vz+=(dz/l*u+dx/l*1.6*f-q.vz)*dt*3.2;q.vy+=(f*(l<3?w.y+.3-q.y:.35)*2.6-q.vy*.6)*dt*4+9.8*dt*.28*f;q.wa+=rnd(-9,9)*dt*f*6;q.wp+=rnd(-9,9)*dt*f*8}
+  for(const w of R.wv2||[]){if(!w.k)continue;const dx=q.x-w.x,dz=q.z-w.z,l=hypot(dx,dz)||.1;if(abs(l-w.r+.25)<.4&&ruwIn(w,dx,dz)&&!(q.w===w)){q.w=w;q.st=0;const v=rnd(4,7.5)*clamp((17-w.r)/9,.2,1);q.vx=dx/l*v+rnd(-.8,.8);q.vz=dz/l*v+rnd(-.8,.8);q.vy=rnd(1.4,3.6);q.wa=rnd(-9,9);q.wp=rnd(-12,12);q.wr=rnd(-9,9)}}
+  if(q.st)continue;/* планерує: падає повільно й ковзає вбік */q.vy-=9.8*dt*.30;const k=Math.exp(-dt*1.5);q.vx*=k;q.vz*=k;if(q.vy<-.75)q.vy=-.75;const X=q.x,Z=q.z;q.x+=(q.vx+sin(q.t*3+q.a)*.25*(q.y>.1))*dt;q.z+=(q.vz+cos(q.t*2.6+q.a)*.25*(q.y>.1))*dt;q.y+=q.vy*dt;if(solid(q.x,q.z)){q.x=X;q.z=Z;q.vx*=-.15;q.vz*=-.15}q.a+=q.wa*dt;q.p+=q.wp*dt;q.r+=q.wr*dt;const m=Math.exp(-dt*1.1);q.wa*=m;q.wp*=m;q.wr*=m;
+  if(q.y<.02&&q.vy<=0){q.y=.02;q.vx*=.86;q.vz*=.86;q.p*=.7;q.r*=.7;q.wp*=.5;q.wr*=.5;if(hypot(q.vx,q.vz)<.12&&abs(q.p)+abs(q.r)<.05){q.st=1;q.p=q.r=0}}}B.L.length=j}
+function ruwPTex(){/* зім'ятий аркуш: рядки тексту, пляма, надірваний край */const c=document.createElement('canvas');c.width=128;c.height=160;const g=c.getContext('2d'),r=mulberry(4117);g.beginPath();g.moveTo(5,7);for(let i=0;i<=9;i++)g.lineTo(5+i*13,4+r()*5);for(let i=1;i<=9;i++)g.lineTo(119+r()*5,6+i*15+r()*4);for(let i=8;i>=0;i--)g.lineTo(5+i*13+r()*4,146+r()*10);g.closePath();g.fillStyle='#d8d0bd';g.fill();g.save();g.clip();for(let i=0;i<13;i++){const y=20+i*9.5;g.fillStyle=`rgba(40,38,36,${.35+r()*.35})`;let x=14;while(x<106){const w=5+r()*15;if(r()<.86)g.fillRect(x,y,min(w,110-x),2.1);x+=w+3.5}}for(let i=0;i<7;i++){g.strokeStyle=`rgba(${r()<.5?'70,62,50':'250,246,234'},.35)`;g.lineWidth=1.4;g.beginPath();g.moveTo(r()*128,r()*160);g.lineTo(r()*128,r()*160);g.stroke()}const q=g.createRadialGradient(92,118,3,92,118,44);q.addColorStop(0,'rgba(74,44,26,.75)');q.addColorStop(1,'rgba(90,60,34,0)');g.fillStyle=q;g.fillRect(0,0,128,160);g.restore();const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t}
+const ruwE=typeof T!=='undefined'?new T.Euler():null,ruwQ=ruwE&&new T.Quaternion(),ruwVp=ruwE&&new T.Vector3(),ruwVs=ruwE&&new T.Vector3(),ruwM4=ruwE&&new T.Matrix4(),ruwCo=ruwE&&new T.Color();
+function ruwPDraw(){const B=RUWP,L=B.L;if(B.g!==G||!L.length){if(B.m)B.m.visible=false;return}if(!B.m){const g=new T.PlaneGeometry(1,1,2,1);g.rotateX(-PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++)if(abs(p.getX(i))<.01)p.setY(i,.10);g.computeVertexNormals();B.m=new T.InstancedMesh(g,phxRawM({map:ruwPTex(),alphaTest:.5,side:T.DoubleSide,roughness:.92,metalness:0}),B.N);B.m.setColorAt(0,ruwCo.set(1,1,1));B.m.frustumCulled=false;B.m.castShadow=false;B.m.receiveShadow=true;scene.add(B.m)}
+ let n=0;for(const q of L){if(n>=B.N)break;const f=min(1,q.t*6,(q.T-q.t)/1.5);ruwQ.setFromEuler(ruwE.set(q.p,q.a,q.r,'YXZ'));ruwM4.compose(ruwVp.set(q.x,q.y+(q.st?0:.02),q.z),ruwQ,ruwVs.set(q.s*f,q.s*f,q.s*q.k*f));B.m.setMatrixAt(n,ruwM4);B.m.setColorAt(n++,ruwCo.setRGB(q.c,q.c*.95,q.c*.85))}B.m.count=n;B.m.visible=n>0;B.m.instanceMatrix.needsUpdate=true;B.m.instanceColor.needsUpdate=true}
+/* ================= ХВИЛЯ: ЧАСТИНКИ ================= */
+/* мить викиду: різкий подих із рота */
+function ruwGust(w){RND.look(()=>{const h=w.k===1,c=h?[.15,.138,.118]:[.10,.092,.08];for(let i=AIX_impN(h?9:14);i-->0;){const a=h?w.a+rnd(-.5,.5):rnd(TAU),v=rnd(5,9);AIX_impSmk(w.x+sin(a)*.6,rnd(.1,h?1.9:1.1),w.z+cos(a)*.6,sin(a)*v,rnd(-.3,.5),cos(a)*v,rnd(.25,.5),rnd(.4,.8),c)}})}
+function ruwLook(w,dt,r0,F){const Q=[.2,.35,.6,1,1.2][qT()],C=w.C,A=RUW.A,hd=hypot(P.x-w.x,P.z-w.z),ha=atan2(P.z-w.z,P.x-w.x),ma=atan2(cos(w.a),sin(w.a));
+ const run=(k,f)=>{for(let q=dt*k*Q*F;q>0;q--){if(q<1&&Math.random()>q)break;const a=w.k===1?ma+rnd(-RUW.c,RUW.c)*rnd(.5,1):Math.random()<.4&&hd>w.r-1?ha+rnd(-.6,.6):rnd(TAU),r=w.r-rnd(.5);if(r>w.lim[floor(((a/TAU%1)+1)%1*A)%A]-.1)continue;const x=w.x+cos(a)*r,z=w.z+sin(a)*r;if(!solid(x,z))f(x,z,cos(a),sin(a))}},V=ruwV(w);
+ run(170,(x,z,c,s)=>{const v=V*rnd(.5,1);phxChip(x,.04,z,c*v,rnd(.7,2.6),s*v,rnd(.02,.08),rnd(.015,.045),pick([[.40,.38,.34],[.27,.26,.24],[.48,.45,.40]]))});
+ run(C?15*C.q:12,(x,z,c,s)=>{const v=V*rnd(.6,.95);AIX_impSmk(x,rnd(.08,.3),z,c*v,rnd(.05,.35),s*v,rnd(.35,.7),rnd(.45,.95),[.15,.138,.12])});
+ run(C&&C.h>1?9:6,(x,z,c,s)=>AIX_impBit(x,z,c*rnd(3,5.5),rnd(1.5,3.2),s*rnd(3,5.5),rnd(.35,.75)));
+ /* те, що вже лежить, підскакує, коли фронт до нього доходить */const hop=(q,k)=>{const X=q.x-w.x,Z=q.z-w.z,l=hypot(X,Z);if(l<=r0||l>w.r||!ruwIn(w,X,Z))return 0;const v=rnd(1,3.4)*k*F;q.vx=X/l*v;q.vz=Z/l*v;q.vy=rnd(.6,2.2)*F;q.st=0;return 1};
+ if(PHXCH.g===G)for(const q of PHXCH.S)if(q.st&&!q.o&&q.t>0)if(hop(q,1))q.w=rnd(-14,14);for(const b of GB)if(b.y<.16&&b.st)if(hop(b,.8/(b.s>1?1.6:1)))b.w=rnd(-9,9)}
+/* ================= ХВИЛЯ: ШАРИ =================
+   1 дрижання повітря (aiimp.js, AIX_impAir): сам фронт. 2 низька пелена пилу на підлозі, її передній край і є межею удару. 3 рідкі клуби. 4 крихта. Крізь усе видно героя.
+   Колір береться з карти світла: у темряві пил темний, під лампою не біліє */
+function ruwInit(){const D=RUW,A=D.A,K=D.K,W=D.W,N=D.N;D.uw={value:Array.from({length:W},()=>new T.Vector4())};D.uk={value:Array.from({length:W},()=>new T.Vector4(0,0,-2,0))};D.up={value:Array.from({length:W},()=>new T.Vector4(1,1,1,0))};D.uc={value:Array.from({length:W},()=>new T.Vector3())};D.ut={value:0};D.un={value:1};
+ const U={w:D.uw,k:D.uk,p:D.up,c:D.uc,t:D.ut,qn:D.un,uLM,uLK},HD=`uniform vec4 w[${W}];uniform vec4 k[${W}];uniform vec4 p[${W}];uniform vec3 c[${W}];uniform float t;uniform float qn;uniform sampler2D uLM;uniform float uLK;${AIX_VTn}
+ float sec(vec4 K,vec2 D){return smoothstep(K.z-.10,K.z+.16,dot(D,K.xy));}vec3 lt(vec2 x){vec3 l=texture2D(uLM,x/96.).rgb*uLK;return .18+min(l*.95,vec3(.78));}`;
+ const mk_=(g,v,f,o)=>{const m=new T.Mesh(g,new T.ShaderMaterial({uniforms:U,vertexShader:v,fragmentShader:'/* без проміжного кадру (найнижчий рівень) колір кодується тут */vec4 ot(vec3 c,float a){return vec4(linearToOutputTexel(vec4(max(c,0.),1.)).rgb*a,a);}'+f,transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor}));m.frustumCulled=false;m.renderOrder=o;m.visible=false;scene.add(m);return m};
+ {const V=[],I=[],n=(A+1)*(K+1);for(let q=0;q<W;q++)for(let i=0;i<=A;i++)for(let j=0;j<=K;j++){V.push(i/A*TAU,Math.pow(j/K,1.5),q);if(i<A&&j<K){const o=q*n+i*(K+1)+j;I.push(o,o+1,o+K+1,o+1,o+K+2,o+K+1)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(V),3));D.l1=new T.BufferAttribute(new Float32Array(W*n),1);g.setAttribute('lim',D.l1);g.setIndex(I);
+  D.m1=mk_(g,`attribute float lim;varying vec4 q;varying vec2 d;varying vec3 C;varying float u;flat varying int id;${HD}
+  void main(){int i=int(position.z+.5);id=i;vec4 W=w[i],Q=p[i];float a=position.x,x=position.y;d=vec2(cos(a),sin(a));float n=(ns(d*5.+W.xy)-.5)*.34*min(1.,W.z*.5),r=max(.06,W.z+n*x-x*Q.y*min(1.,.25+W.z*.22));vec2 P=W.xy+d*r;
+  /* передній край здутий валиком: пил котиться */float y=.03+(.16+.10*ns(d*13.+r))*Q.x*exp(-pow((x-.10)/.11,2.));q=vec4(r,x,min(W.w,1.)*sec(k[i],d)*(1.-smoothstep(lim-.25,lim+.05,r)),W.z);u=Q.w;C=c[i]*lt(P);gl_Position=projectionMatrix*viewMatrix*vec4(P.x,y,P.y,1.);}`,
+  `varying vec4 q;varying vec2 d;varying vec3 C;varying float u;flat varying int id;${HD}void main(){if(q.z<.004)discard;float x=q.y,r=q.x;
+  /* смуги тягнуться за ходом хвилі, а не по колу */float n=ns(d*(9.+r*1.6)+vec2(r*.35-t*.6,id*3)),m=ns(d*(26.+r*3.)+r*.55),z=n*.62+m*.38;
+  /* край рваний: рівне коло на підлозі не малюємо, точну межу показує дрижання повітря */float a=smoothstep(.0,.06+.30*smoothstep(.35,.8,1.-m),x)*exp(-x*3.3)*smoothstep(.16,.78,z+.34*exp(-x*9.));
+  /* Хор: ще два гребені тиску позаду */if(u>.5)a=a*1.7+(exp(-pow((x-.36)/.045,2.))*.55+exp(-pow((x-.66)/.06,2.))*.34)*smoothstep(.25,.8,z);a=min(a,1.)*q.z*(u>.5?.96:.78)*(1.-x*x);if(qn<.4)a=min(.8,a*1.35);gl_FragColor=ot(C*(.72+.5*z),a);}`,3)}
+ {const V=[],B=[],I=[];for(let q=0;q<W;q++)for(let i=0;i<N;i++){const o=(q*N+i)*4;for(const[x,y]of[[-1,-1],[1,-1],[1,1],[-1,1]]){V.push(x,y,q);B.push(i*.61803399%1*TAU,i)}I.push(o,o+1,o+2,o,o+2,o+3)}const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(V),3));g.setAttribute('pf',new T.BufferAttribute(new Float32Array(B),2));D.l2=new T.BufferAttribute(new Float32Array(W*N*4),1);g.setAttribute('lim',D.l2);g.setIndex(I);
+  D.m2=mk_(g,`attribute float lim;attribute vec2 pf;varying vec4 v;varying vec3 q;varying vec3 C;${HD}
+  void main(){int j=int(position.z+.5);vec4 W=w[j],Q=p[j];float i=pf.y+W.x*7.3+W.y*3.1,e0=h1(vec2(i,3.)),d=h1(vec2(i,11.)),e=h1(vec2(i,29.)),f=h1(vec2(i,41.)),a=pf.x+(e0-.5)*.3;if(pf.y>${N}.*qn||W.w<.004){gl_Position=vec4(2.,2.,2.,1.);return;}vec2 D=vec2(cos(a),sin(a));
+  /* дві третини стеляться низом, решта рідкі клуби вище й позаду */float lo=step(e0,.64),b=lo>.5?.1+.9*d*d:.5+2.4*d,y=lo>.5?.10+.20*e:(.40+.95*e)*Q.x,S=(lo>.5?.42+.40*f:.55+.65*f)*(.5+.5*min(1.,W.z/2.5))*(1.+W.z*.045);
+  float r=max(.1,W.z-b*min(1.,W.z*.4)*Q.y*.5);vec2 P=W.xy+D*r;vec4 V=viewMatrix*vec4(P.x,y*(.6+.4*min(1.,W.z/3.)),P.y,1.);float R=(d-.5)*6.3+W.z*(.25+.3*e)*(f<.5?-1.:1.),s=sin(R),o=cos(R);V.xy+=position.xy*S*(lo>.5?vec2(1.5,.55):vec2(1.1,.85));V.z+=S*.3;
+  v=vec4(mat2(o,s,-s,o)*position.xy,i,W.w*Q.z*(lo>.5?.60:.40)*sec(k[j],D)*(1.-smoothstep(lim-.6,lim,r)));q=vec3(position.xy,e);C=c[j]*lt(P);gl_Position=projectionMatrix*V;}`,
+  `varying vec4 v;varying vec3 q;varying vec3 C;${HD}void main(){float l=length(q.xy);if(l>1.||v.w<.004)discard;float n=fb(v.xy*1.5+v.z*7.1),m=ns(v.xy*6.+v.z*3.),b=1.-l*l,a=smoothstep(.22,.95,b*.85+(n-.5)*1.5+(m-.5)*.3)*smoothstep(0.,.4,b)*v.w;gl_FragColor=ot(C*(.62+.38*q.y+.7*(n-.35)),a);}`,4)}}
+function ruwDraw(){const D=RUW,L=R?.wv2;let any=false;if(L)for(const w of L)if(w.k){any=true;break}if(!any||!AIX.on||S!=='play'&&S!=='dead'){if(D.m1)D.m1.visible=D.m2.visible=false;return}if(!D.m1)ruwInit();
+ D.ut.value=R.t%600;D.un.value=[.34,.5,.72,1,1][qT()];const O=D.w||(D.w=new Array(D.W).fill(null));for(let j=0;j<D.W;j++){if(O[j]&&!L.includes(O[j]))O[j]=null;D.uw.value[j].w=0}
+ for(const w of L){if(!w.k)continue;let j=O.indexOf(w);if(j<0){j=O.indexOf(null);if(j<0)continue;O[j]=w;const n=(D.A+1)*(D.K+1),a=D.l1.array,b=D.l2.array;for(let i=0;i<=D.A;i++)for(let u=0;u<=D.K;u++)a[j*n+i*(D.K+1)+u]=w.lim[i%D.A];for(let i=0;i<D.N;i++){const l=w.lim[floor(i*.61803399%1*D.A)];b.fill(l,(j*D.N+i)*4,(j*D.N+i)*4+4)}D.l1.needsUpdate=D.l2.needsUpdate=true;const C=w.C;D.uk.value[j].set(sin(w.a),cos(w.a),w.c,0);D.up.value[j].set(C?C.h:1.05,C?C.d:3.6,C?min(1.35,C.q):.85,C?0:1);const o=C?C.o:[.33,.30,.26],z=qT()?.80:.66;/* без дрижання повітря фронт має читатися самим пилом */D.uc.value[j].set(o[0]*z,o[1]*z,o[2]*z)}
+  D.uw.value[j].set(w.x,w.z,w.r,min(1,(w.r-.5)/1.1)*clamp((17-w.r)/8,0,1)*(w.s2?.8:1))}
+ D.m1.visible=D.m2.visible=true}
+{const d0=drawPX;drawPX=function(){d0();ruwDraw();if(RUWP.L.length||RUWP.m)ruwPDraw()}}
+{const f=AIX_impStep;AIX_impStep=function(dt){f(dt);if(RUH.on)ruwPStep(dt)}}
 
 /* mod/19/slukhavka.js */
  

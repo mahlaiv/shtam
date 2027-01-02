@@ -30,6 +30,8 @@ const BRAND = /Glock|Ґлок|Beretta|\bColt\b|\bCZ ?75|Česk|Heckler|\bHK\b|HK4
 export function legal(h) {
   for (const [a, b] of Object.entries(NAMES)) h = h.split(`n:'${a}'`).join(`n:'${b}'`);
   for (const [a, b] of WK) h = a instanceof RegExp ? h.replace(a, b) : h.split(a).join(b);
+  // список зброї в пробах (?test=zbroia): назви без n:, тому замінюємо окремо
+  h = h.replace(/const ZB=\[\[.*?\]\];/, m => m.replace(/\['([^']+)','/g, (q, n) => `['${NAMES[n === 'HK MP5' ? 'HK MP5A3' : n] || n}','`));
   h = h.split('Глушник до Форт-12').join('Глушник до пістолета').split('Для Форт-12.').join('Для «Оберега».').split(".replace('Desert Eagle','D. Eagle')").join('');
   h = h.split("row('Форт-12'").join("row('Оберіг-12'").split('Форт-12, наш').join('«Оберіг-12», наш');
   h = h.split('командир зі SCAR').join('командир із Mk 17').split('Десь у місті NLAW лежить').join('Десь у місті «Блискавка» лежить').split('глушник до Форт-12').join('глушник до пістолета');
